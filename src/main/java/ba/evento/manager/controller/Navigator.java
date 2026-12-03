@@ -1,5 +1,6 @@
 package ba.evento.manager.controller;
 
+/** Navigacija izmedju ekrana, da kontroleri ne moraju poznavati MainController. */
 public final class Navigator {
 
     public enum View {
@@ -32,13 +33,17 @@ public final class Navigator {
     private Navigator() {
     }
 
-
     static void register(MainController controller) {
         main = controller;
     }
 
-
     public static void go(View view) {
         main.show(view);
+    }
+
+    /** Otvara detalje promocije; kad se prozor zatvori, ekran i obavijesti se osvjezavaju. */
+    public static void openPromotion(long promotionId) {
+        PromotionDetailController.open(main.window(), promotionId);
+        main.reloadCurrent();
     }
 }

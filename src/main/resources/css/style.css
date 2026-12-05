@@ -387,3 +387,35 @@
 .chip-vracen .text {
     -fx-fill: #b02f2f;
 }
+
+/* ===zvonce s obavijestima (EM-34)=============*/
+
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 20;
+    -fx-padding: 8;
+    -fx-cursor: hand;
+}
+
+.icon-button:hover {
+    -fx-background-color: -ev-surface;
+}
+
+.icon-button .icon {
+    -fx-fill: transparent;
+    -fx-stroke: -ev-text;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.badge {
+    -fx-background-color: -ev-danger;
+    -fx-background-radius: 9;
+    -fx-text-fill: white;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 5 0 5;
+    -fx-min-width: 16;
+    -fx-alignment: CENTER;
+}

@@ -19,7 +19,6 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 
-/** Prozor s detaljima jedne promocije i karticama za prodaju, promotere, opremu, fotografije i izvjestaj. */
 public class PromotionDetailController {
 
     @FXML
@@ -78,50 +77,13 @@ public class PromotionDetailController {
         notesLabel.setVisible(hasNotes);
         notesLabel.setManaged(hasNotes);
 
-        statusBox.getChildren().setAll(Chips.status(promotion.status()));
-        buildActions();
         editButton.setVisible(Session.isManager());
         editButton.setManaged(Session.isManager());
 
     }
 
-    private void buildActions() {
-        actionsBox.getChildren().clear();
-        boolean allowed = Session.isManager() || Session.canEdit(promotion);
-        if (!allowed) {
-            return;
-        }
-        for (PromotionStatus next : promotion.status().allowedNext(Session.user().role())) {
-            Button button = new Button(next.actionLabel());
-            button.getStyleClass().add(next == PromotionStatus.OTKAZANA ? "danger" : "secondary");
-            button.setOnAction(e -> changeStatus(next));
-            actionsBox.getChildren().add(button);
-        }
-    }
 
-    private void changeStatus(PromotionStatus next) {
-        if (next == PromotionStatus.OTKAZANA || next == PromotionStatus.ZAVRSENA) {
-            String question = next == PromotionStatus.ZAVRSENA
-                    ? "Označiti promociju kao završenu? Nakon toga se može predati završni izvještaj."
-                    : "Otkazati promociju? Otkazane promocije se ne računaju u izvještaje.";
-            if (!Dialogs.confirm(stage, next.actionLabel(), question)) {
-                return;
-            }
-        }
-        Dialogs.run(stage, () -> {
-            promotionDao.updateStatus(promotion.id(), next);
-            reload();
-        });
-    }
 
-    @FXML
-    private void onEdit() {
-        PromotionForm.show(stage, promotion).ifPresent(updated ->
-                Dialogs.run(stage, () -> {
-                    promotionDao.update(updated);
-                    reload();
-                }));
-    }
 
     @FXML
     private void onClose() {

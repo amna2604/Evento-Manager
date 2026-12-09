@@ -419,3 +419,47 @@
     -fx-min-width: 16;
     -fx-alignment: CENTER;
 }
+
+.tab-content {
+    -fx-padding: 16;
+    -fx-background-color: -ev-surface;
+}
+
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.tab-pane > .tab-header-area {
+    -fx-padding: 0;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 8 16 8 16;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: -ev-muted;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: -ev-surface;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: -ev-accent;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-background-color: -ev-surface;
+    -fx-background-radius: 0 12 12 12;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 0 12 12 12;
+}
+
+.table-view .numeric-column .table-cell,
+.table-view .numeric-column.table-cell {
+    -fx-alignment: CENTER-RIGHT;
+}

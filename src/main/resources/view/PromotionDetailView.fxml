@@ -5,6 +5,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="ba.evento.manager.controller.PromotionDetailController" styleClass="page" spacing="14">
@@ -19,4 +21,9 @@
         <Label fx:id="metaLabel" styleClass="muted" wrapText="true"/>
         <Label fx:id="notesLabel" wrapText="true"/>
     </VBox>
+    <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+        <Tab text="Prodaja i gratisi">
+            <fx:include fx:id="sales" source="SalesTab.fxml"/>
+        </Tab>
+    </TabPane>
 </VBox>

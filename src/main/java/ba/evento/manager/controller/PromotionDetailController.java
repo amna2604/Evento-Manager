@@ -33,6 +33,8 @@ public class PromotionDetailController {
     private FlowPane actionsBox;
     @FXML
     private Button editButton;
+    @FXML
+    private SalesTabController salesController;
 
     private final PromotionDao promotionDao = new PromotionDao();
     private Promotion promotion;
@@ -79,6 +81,7 @@ public class PromotionDetailController {
 
         editButton.setVisible(Session.isManager());
         editButton.setManaged(Session.isManager());
+        salesController.show(promotion, editable);
 
     }
 

@@ -82,8 +82,14 @@ public class PromotionDetailController {
 
     }
 
-
-
+    @FXML
+    private void onEdit() {
+        PromotionForm.show(stage, promotion).ifPresent(updated ->
+                Dialogs.run(stage, () -> {
+                    promotionDao.update(updated);
+                    reload();
+                }));
+    }
 
     @FXML
     private void onClose() {

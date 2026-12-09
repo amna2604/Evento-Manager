@@ -317,3 +317,149 @@
     -fx-text-fill: #9a90b3;
     -fx-font-size: 12px;
 }
+/* ---------- raspored stranice i detalji promocije ---------- */
+
+.page {
+    -fx-padding: 22 26 22 26;
+    -fx-background-color: -ev-bg;
+}
+
+.detail-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- kartice ---------- */
+
+.card {
+    -fx-background-color: -ev-surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 14;
+    -fx-padding: 18;
+}
+
+/* ---------- oznake statusa ---------- */
+
+.chip {
+    -fx-background-radius: 12;
+    -fx-padding: 2 10 2 10;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.chip-planirana,
+.chip-nacrt {
+    -fx-background-color: #e8edf4;
+}
+
+.chip-planirana .text,
+.chip-nacrt .text {
+    -fx-fill: #4b5b73;
+}
+
+.chip-u_toku,
+.chip-predan {
+    -fx-background-color: #ece4ff;
+}
+
+.chip-u_toku .text,
+.chip-predan .text {
+    -fx-fill: #5f2fd6;
+}
+
+.chip-zavrsena,
+.chip-odobren {
+    -fx-background-color: #d9f2e6;
+}
+
+.chip-zavrsena .text,
+.chip-odobren .text {
+    -fx-fill: #14764c;
+}
+
+.chip-otkazana,
+.chip-vracen {
+    -fx-background-color: #fbe1e1;
+}
+
+.chip-otkazana .text,
+.chip-vracen .text {
+    -fx-fill: #b02f2f;
+}
+
+/* ===zvonce s obavijestima (EM-34)=============*/
+
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 20;
+    -fx-padding: 8;
+    -fx-cursor: hand;
+}
+
+.icon-button:hover {
+    -fx-background-color: -ev-surface;
+}
+
+.icon-button .icon {
+    -fx-fill: transparent;
+    -fx-stroke: -ev-text;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.badge {
+    -fx-background-color: -ev-danger;
+    -fx-background-radius: 9;
+    -fx-text-fill: white;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 5 0 5;
+    -fx-min-width: 16;
+    -fx-alignment: CENTER;
+}
+
+.tab-content {
+    -fx-padding: 16;
+    -fx-background-color: -ev-surface;
+}
+
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.tab-pane > .tab-header-area {
+    -fx-padding: 0;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 8 16 8 16;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: -ev-muted;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: -ev-surface;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: -ev-accent;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-background-color: -ev-surface;
+    -fx-background-radius: 0 12 12 12;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 0 12 12 12;
+}
+
+.table-view .numeric-column .table-cell,
+.table-view .numeric-column.table-cell {
+    -fx-alignment: CENTER-RIGHT;
+}

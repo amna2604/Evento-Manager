@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import ba.evento.manager.model.Promotion;
 import ba.evento.manager.model.PromotionStatus;
+import ba.evento.manager.model.PromotionProduct;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -77,5 +78,33 @@ class DatabaseIntegrationTest {
 
         dao.delete(id);
         assertTrue(dao.findById(id).isEmpty());
+    }
+    @Test
+    void promotionProductCanBeAddedAndUpdated() {
+        long managerId = new UserDao().findByUsername("menadzer").orElseThrow().id();
+        long clientId = new ClientDao().findAll().get(0).id();
+        long cityId = new CityDao().findAll().get(0).id();
+        PromotionDao promotionDao = new PromotionDao();
+        long promotionId = promotionDao.insert(Promotion.create("Test prodaje", clientId, cityId, "Test lokacija",
+                LocalDate.now().plusDays(3), null, "Napomena", 2, new BigDecimal("30.00")), managerId);
+
+        PromotionProductDao dao = new PromotionProductDao();
+        long productId = new ProductDao().findAll().get(0).id();
+        long id = dao.add(promotionId, productId);
+
+        PromotionProduct added = dao.findByPromotion(promotionId).get(0);
+        assertEquals(id, added.id());
+        assertEquals(0, added.soldQty());
+
+        dao.update(added.withQuantities(50, 30, 10, 4, 20));
+        PromotionProduct updated = dao.findByPromotion(promotionId).get(0);
+        assertEquals(50, updated.sentQty());
+        assertEquals(30, updated.soldQty());
+        assertEquals(10, updated.freeSent());
+        assertEquals(4, updated.freeGiven());
+        assertEquals(20, updated.remainingQty());
+
+        promotionDao.delete(promotionId);
+        assertTrue(dao.findByPromotion(promotionId).isEmpty());
     }
 }

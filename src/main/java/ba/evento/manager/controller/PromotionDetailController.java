@@ -35,6 +35,8 @@ public class PromotionDetailController {
     private Button editButton;
     @FXML
     private SalesTabController salesController;
+    @FXML
+    private EquipmentTabController equipmentController;
 
     private final PromotionDao promotionDao = new PromotionDao();
     private Promotion promotion;
@@ -82,7 +84,7 @@ public class PromotionDetailController {
         editButton.setVisible(Session.isManager());
         editButton.setManaged(Session.isManager());
         salesController.show(promotion, editable);
-
+        equipmentController.show(promotion, editable);
     }
 
     @FXML

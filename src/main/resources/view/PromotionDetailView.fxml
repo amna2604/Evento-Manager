@@ -25,5 +25,8 @@
         <Tab text="Prodaja i gratisi">
             <fx:include fx:id="sales" source="SalesTab.fxml"/>
         </Tab>
+        <Tab text="Oprema">
+            <fx:include fx:id="equipment" source="EquipmentTab.fxml"/>
+        </Tab>
     </TabPane>
 </VBox>

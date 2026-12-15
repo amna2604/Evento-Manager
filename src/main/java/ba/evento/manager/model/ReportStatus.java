@@ -1,6 +1,6 @@
 package ba.evento.manager.model;
 
-public enum giReportStatus {
+public enum ReportStatus {
     NACRT("Nacrt"),
     PREDAN("Predan"),
     ODOBREN("Odobren"),

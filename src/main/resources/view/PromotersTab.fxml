@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ba.evento.manager.controller.PromotersTabController" styleClass="tab-content" spacing="10">
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Label text="Broj promotera i iznos dnevnice određuje menadžer; vi birate ko radi na promociji." styleClass="muted"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Button fx:id="removeButton" text="Ukloni" styleClass="secondary" onAction="#onRemove"/>
+        <Button fx:id="addButton" text="Dodaj promotora" styleClass="primary" onAction="#onAdd"/>
+    </HBox>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+        <columns>
+            <TableColumn fx:id="nameColumn" text="Promotor" prefWidth="300"/>
+            <TableColumn fx:id="phoneColumn" text="Telefon" prefWidth="200"/>
+            <TableColumn fx:id="allowanceColumn" text="Dnevnica" prefWidth="160" styleClass="numeric-column"/>
+        </columns>
+    </TableView>
+    <Label fx:id="totalLabel" styleClass="totals-label"/>
+</VBox>

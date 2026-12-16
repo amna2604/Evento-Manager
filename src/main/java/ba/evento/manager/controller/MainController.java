@@ -1,7 +1,9 @@
 package ba.evento.manager.controller;
 
 import ba.evento.manager.Main;
+import ba.evento.manager.model.Notification;
 import ba.evento.manager.model.User;
+import ba.evento.manager.service.NotificationService;
 import ba.evento.manager.service.Session;
 import ba.evento.manager.util.Branding;
 import ba.evento.manager.util.Dialogs;
@@ -9,8 +11,11 @@ import ba.evento.manager.util.Icons;
 import ba.evento.manager.util.Theme;
 import ba.evento.manager.util.ViewLoader;
 import javafx.fxml.FXML;
+import javafx.geometry.Side;
 import javafx.scene.control.Button;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
@@ -21,8 +26,8 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Window;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
-
 
 public class MainController {
 
@@ -40,6 +45,10 @@ public class MainController {
     private Label userRole;
     @FXML
     private Label avatar;
+    @FXML
+    private Label badge;
+    @FXML
+    private Button notificationButton;
     @FXML
     private Button themeButton;
     @FXML
@@ -59,7 +68,7 @@ public class MainController {
     @FXML
     private ToggleButton navSettings;
 
-
+    private final NotificationService notificationService = new NotificationService();
     private final Map<Toggle, Navigator.View> views = new LinkedHashMap<>();
     private Navigator.View current;
 
@@ -81,6 +90,7 @@ public class MainController {
         navReports.setGraphic(Icons.of("chart", 19));
         navSettings.setGraphic(Icons.of("sliders", 19));
         logoutButton.setGraphic(Icons.of("logout", 17));
+        notificationButton.setGraphic(Icons.of("bell", 20));
         updateThemeButton();
 
         showBrand();
@@ -99,8 +109,8 @@ public class MainController {
             }
         });
         navHome.setSelected(true);
+        refreshNotifications();
     }
-
 
     void show(Navigator.View view) {
         Toggle toggle = views.entrySet().stream()
@@ -111,7 +121,6 @@ public class MainController {
             toggle.setSelected(true);
         }
     }
-
 
     private void load(Navigator.View view) {
         current = view;
@@ -126,6 +135,7 @@ public class MainController {
             ViewLoader.Loaded<?> loaded = ViewLoader.load(view.fxml());
             content.getChildren().setAll(loaded.root());
         });
+        refreshNotifications();
     }
 
     void reloadCurrent() {
@@ -134,6 +144,40 @@ public class MainController {
 
     Window window() {
         return Main.stage();
+    }
+
+    @FXML
+    private void onNotifications() {
+        List<Notification> notifications = loadNotifications();
+        ContextMenu menu = new ContextMenu();
+        if (notifications.isEmpty()) {
+            MenuItem none = new MenuItem("Nema novih obavijesti");
+            none.setDisable(true);
+            menu.getItems().add(none);
+        }
+        for (Notification n : notifications) {
+            MenuItem item = new MenuItem(n.text());
+            item.setOnAction(e -> show(Navigator.View.PROMOTIONS));
+            menu.getItems().add(item);
+        }
+        menu.show(notificationButton, Side.BOTTOM, -230, 6);
+    }
+
+    /** broj na zvoncu; kad nema obavijesti, crveni krug se sakrije. */
+    private void refreshNotifications() {
+        int count = loadNotifications().size();
+        badge.setText(String.valueOf(count));
+        badge.setVisible(count > 0);
+        badge.setManaged(count > 0);
+    }
+
+    /** ako baza ili promocije jos ne rade, zvonce je prazno umjesto da se aplikacija srusi. */
+    private List<Notification> loadNotifications() {
+        try {
+            return notificationService.forUser(Session.user());
+        } catch (RuntimeException e) {
+            return List.of();
+        }
     }
 
     @FXML
@@ -152,7 +196,6 @@ public class MainController {
         themeButton.setText(Theme.isDark() ? "Svijetla tema" : "Tamna tema");
     }
 
-
     private void showBrand() {
         var logo = Branding.logo(176);
         if (logo != null) {
@@ -168,7 +211,6 @@ public class MainController {
         name2.getStyleClass().add("brand-name-light");
         brandBox.getChildren().addAll(star, new VBox(-2, name1, name2));
     }
-
 
     private static String initials(String fullName) {
         StringBuilder sb = new StringBuilder();

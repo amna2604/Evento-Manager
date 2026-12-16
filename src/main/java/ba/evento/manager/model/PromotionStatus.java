@@ -46,4 +46,3 @@ public enum PromotionStatus {
         return label;
     }
 }
-

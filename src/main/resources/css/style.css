@@ -463,3 +463,16 @@
 .table-view .numeric-column.table-cell {
     -fx-alignment: CENTER-RIGHT;
 }
+
+/*opasno dugme*/
+
+.button.danger {
+    -fx-background-color: transparent;
+    -fx-border-color: -ev-danger;
+    -fx-border-radius: 8;
+    -fx-text-fill: -ev-danger;
+}
+
+.button.danger:hover {
+    -fx-background-color: #fbe1e1;
+}

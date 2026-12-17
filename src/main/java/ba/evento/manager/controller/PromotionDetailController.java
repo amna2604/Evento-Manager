@@ -2,7 +2,6 @@ package ba.evento.manager.controller;
 
 import ba.evento.manager.dao.PromotionDao;
 import ba.evento.manager.model.Promotion;
-import ba.evento.manager.model.PromotionStatus;
 import ba.evento.manager.service.Session;
 import ba.evento.manager.util.Chips;
 import ba.evento.manager.util.Dialogs;
@@ -13,7 +12,6 @@ import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -30,13 +28,13 @@ public class PromotionDetailController {
     @FXML
     private HBox statusBox;
     @FXML
-    private FlowPane actionsBox;
-    @FXML
     private Button editButton;
     @FXML
     private SalesTabController salesController;
     @FXML
     private EquipmentTabController equipmentController;
+    @FXML
+    private ReportTabController reportController;
 
     private final PromotionDao promotionDao = new PromotionDao();
     private Promotion promotion;
@@ -54,6 +52,7 @@ public class PromotionDetailController {
         stage.setMinWidth(900);
         stage.setMinHeight(620);
         controller.stage = stage;
+        controller.reportController.setOnChanged(controller::reload);
         controller.reload(promotionId);
         stage.showAndWait();
     }
@@ -81,10 +80,13 @@ public class PromotionDetailController {
         notesLabel.setVisible(hasNotes);
         notesLabel.setManaged(hasNotes);
 
+        statusBox.getChildren().setAll(Chips.status(promotion.status()));
         editButton.setVisible(Session.isManager());
         editButton.setManaged(Session.isManager());
+
         salesController.show(promotion, editable);
         equipmentController.show(promotion, editable);
+        reportController.show(promotion, editable);
     }
 
     @FXML

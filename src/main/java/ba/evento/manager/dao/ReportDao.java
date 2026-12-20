@@ -44,8 +44,15 @@ public class ReportDao {
     }
 
     public void review(long promotionId, ReportStatus decision, long reviewerId, String comment) {
+        Jdbc.inTransaction(con -> {
+            Jdbc.update(con, """
                     UPDATE reports SET status = ?, reviewed_at = ?, reviewer_id = ?, manager_comment = ?
                     WHERE promotion_id = ?""",
                     decision, LocalDateTime.now(), reviewerId, comment, promotionId);
+            if (decision == ReportStatus.ODOBREN) {
+                Jdbc.update(con, "UPDATE promotions SET status = ? WHERE id = ?",
+                        PromotionStatus.ZAVRSENA, promotionId);
             }
+        });
+    }
     }

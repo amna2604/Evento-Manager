@@ -10,13 +10,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Izvjestaj u obliku tabele. Isti objekat se prikazuje na ekranu i izvozi u PDF.
- * @param numericColumns indeksi kolona s brojevima (poravnavaju se udesno)
- * @param hasTotalsRow   ako je true, zadnji red u tabeli je red s ukupnim vrijednostima
- * @param notes          napomene ispod tabele
- */
-
 public record TabularReport(
         String title,
         String subtitle,
@@ -24,7 +17,8 @@ public record TabularReport(
         List<List<Object>> rows,
         Set<Integer> numericColumns,
         boolean hasTotalsRow,
-        List<String> notes) {
+        List<String> notes,
+        int chartColumn) {
 
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd.MM.yyyy.");
     private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("dd.MM.yyyy. HH:mm");

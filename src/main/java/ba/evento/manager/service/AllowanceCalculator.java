@@ -6,7 +6,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Racunanje ukupnih dnevnica. */
 public final class AllowanceCalculator {
 
     private AllowanceCalculator() {
@@ -22,7 +21,6 @@ public final class AllowanceCalculator {
         return sum;
     }
 
-    /** Zbir dnevnica po gradu, redoslijed je isti kao redoslijed prvog pojavljivanja grada. */
     public static Map<String, BigDecimal> totalByCity(List<String> cities, List<BigDecimal> allowances) {
         Map<String, BigDecimal> result = new LinkedHashMap<>();
         for (int i = 0; i < cities.size(); i++) {

@@ -1,31 +1,44 @@
 package ba.evento.manager.dao;
 
+import ba.evento.manager.model.DashboardStats;
 import ba.evento.manager.model.MovementType;
+import ba.evento.manager.model.PromotionStatus;
 import ba.evento.manager.model.SalesGrouping;
 import ba.evento.manager.util.Jdbc;
 
-import java.sql.Date;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 public class StatsDao {
 
-    public record Option(long id, String name) {
-        @Override
-        public String toString() {
-            return name;
-        }
-    }
+    public DashboardStats dashboard(Long cityId, LocalDate from, LocalDate to) {
+        String city = cityId == null ? "" : " AND p.city_id = ?";
+        Object[] args = cityId == null ? new Object[]{from, to} : new Object[]{from, to, cityId};
 
-    public List<Option> findCities() {
-        return Jdbc.query("SELECT id, name FROM cities ORDER BY name",
-                rs -> new Option(rs.getLong("id"), rs.getString("name")));
-    }
+        int promotions = Jdbc.count("""
+                SELECT COUNT(*) FROM promotions p
+                WHERE p.status <> 'OTKAZANA' AND p.promo_date BETWEEN ? AND ?""" + city, args);
+        int finished = Jdbc.count("""
+                SELECT COUNT(*) FROM promotions p
+                WHERE p.status = 'ZAVRSENA' AND p.promo_date BETWEEN ? AND ?""" + city, args);
+        int promoters = Jdbc.count("""
+                SELECT COUNT(DISTINCT pp.promoter_id) FROM promotion_promoters pp
+                JOIN promotions p ON p.id = pp.promotion_id
+                WHERE p.status <> 'OTKAZANA' AND p.promo_date BETWEEN ? AND ?""" + city, args);
+        int freeGiven = Jdbc.count("""
+                SELECT COALESCE(SUM(pp.free_given), 0) FROM promotion_products pp
+                JOIN promotions p ON p.id = pp.promotion_id
+                WHERE p.status <> 'OTKAZANA' AND p.promo_date BETWEEN ? AND ?""" + city, args);
 
-    public List<Option> findClients() {
-        return Jdbc.query("SELECT id, name FROM clients ORDER BY name",
-                rs -> new Option(rs.getLong("id"), rs.getString("name")));
+        // realizacija plana: koliko je promocija iz mjeseca, ciji je datum vec prosao, zavrseno
+        LocalDate upTo = to.isAfter(LocalDate.now()) ? LocalDate.now() : to;
+        Object[] dueArgs = cityId == null ? new Object[]{from, upTo} : new Object[]{from, upTo, cityId};
+        int due = Jdbc.count("""
+                SELECT COUNT(*) FROM promotions p
+                WHERE p.status <> 'OTKAZANA' AND p.promo_date BETWEEN ? AND ?""" + city, dueArgs);
+        int percent = due == 0 ? 0 : Math.min(100, Math.round(100f * finished / due));
+        return new DashboardStats(promotions, promoters, freeGiven, percent);
     }
 
     public List<List<Object>> monthlyPromotions(LocalDate from, LocalDate to, Long cityId) {
@@ -40,13 +53,13 @@ public class StatsDao {
                 LEFT JOIN users u ON u.id = p.coordinator_id
                 WHERE p.promo_date BETWEEN ? AND ?""" + city + " ORDER BY p.promo_date, p.id",
                 rs -> List.<Object>of(
-                        rs.getDate("promo_date").toLocalDate(),
+                        Jdbc.date(rs, "promo_date"),
                         rs.getString("title"),
                         rs.getString("client_name"),
                         rs.getString("city_name"),
-                        dash(rs.getString("location")),
+                        nullToDash(rs.getString("location")),
                         rs.getString("coordinator"),
-                        statusLabel(rs.getString("status")),
+                        PromotionStatus.valueOf(rs.getString("status")).label(),
                         rs.getInt("promoters")),
                 params(from, to, cityId, null));
     }
@@ -85,13 +98,33 @@ public class StatsDao {
                 LEFT JOIN promotions p ON p.id = m.promotion_id
                 WHERE m.moved_on BETWEEN ? AND ?""" + city + " ORDER BY m.moved_on, m.id",
                 rs -> List.<Object>of(
-                        rs.getDate("moved_on").toLocalDate(),
+                        Jdbc.date(rs, "moved_on"),
                         rs.getString("equipment_name"),
                         rs.getString("city_name"),
-                        dash(rs.getString("promotion_title")),
+                        nullToDash(rs.getString("promotion_title")),
                         MovementType.valueOf(rs.getString("movement_type")).label(),
                         rs.getInt("qty"),
-                        dash(rs.getString("note"))),
+                        nullToDash(rs.getString("note"))),
+                params(from, to, cityId, null));
+    }
+
+    /** Dnevnice se obracunavaju samo za zavrsene promocije. */
+    public List<List<Object>> allowances(LocalDate from, LocalDate to, Long cityId) {
+        String city = cityId == null ? "" : " AND p.city_id = ?";
+        return Jdbc.query("""
+                SELECT p.promo_date, ci.name AS city_name, p.location, p.title, pr.full_name, pp.allowance
+                FROM promotion_promoters pp
+                JOIN promotions p ON p.id = pp.promotion_id
+                JOIN promoters pr ON pr.id = pp.promoter_id
+                JOIN cities ci ON ci.id = p.city_id
+                WHERE p.status = 'ZAVRSENA' AND p.promo_date BETWEEN ? AND ?""" + city
+                        + " ORDER BY ci.name, p.promo_date, pr.full_name",
+                rs -> List.<Object>of(
+                        Jdbc.date(rs, "promo_date"),
+                        rs.getString("city_name"),
+                        locationText(rs.getString("title"), rs.getString("location")),
+                        rs.getString("full_name"),
+                        rs.getBigDecimal("allowance")),
                 params(from, to, cityId, null));
     }
 
@@ -110,7 +143,7 @@ public class StatsDao {
                 rs -> List.<Object>of(
                         rs.getString("client_name"),
                         rs.getString("title"),
-                        rs.getDate("promo_date").toLocalDate(),
+                        Jdbc.date(rs, "promo_date"),
                         rs.getString("city_name"),
                         rs.getInt("sold"),
                         rs.getInt("free_given")),
@@ -118,7 +151,7 @@ public class StatsDao {
     }
 
     private static Object[] params(LocalDate from, LocalDate to, Long cityId, Long clientId) {
-        List<Object> list = new ArrayList<>(List.of(Date.valueOf(from), Date.valueOf(to)));
+        List<Object> list = new ArrayList<>(List.of(from, to));
         if (cityId != null) {
             list.add(cityId);
         }
@@ -128,17 +161,11 @@ public class StatsDao {
         return list.toArray();
     }
 
-    private static String dash(String text) {
+    private static String nullToDash(String text) {
         return text == null || text.isBlank() ? "-" : text;
     }
 
-    private static String statusLabel(String status) {
-        return switch (status) {
-            case "PLANIRANA" -> "Planirana";
-            case "U_TOKU" -> "U toku";
-            case "ZAVRSENA" -> "Završena";
-            case "OTKAZANA" -> "Otkazana";
-            default -> status;
-        };
+    private static String locationText(String title, String location) {
+        return location == null || location.isBlank() ? title : location;
     }
 }

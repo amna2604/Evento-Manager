@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ba.evento.manager.controller.StockController" styleClass="page" spacing="14">
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab text="Oprema">
+            <VBox styleClass="tab-content" spacing="10">
+                <HBox fx:id="equipmentButtons" spacing="8">
+                    <Button text="Nova oprema" styleClass="primary" onAction="#onNewEquipment"/>
+                    <Button text="Izmijeni" styleClass="secondary" onAction="#onEditEquipment"/>
+                    <Button text="Obriši" styleClass="secondary" onAction="#onDeleteEquipment"/>
+                    <Button text="Evidentiraj slanje / vraćanje" styleClass="secondary" onAction="#onRecordMovement"/>
+                </HBox>
+                <TableView fx:id="equipmentTable" prefHeight="230" minHeight="170">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="eqNameColumn" text="Oprema" prefWidth="260"/>
+                        <TableColumn fx:id="eqCategoryColumn" text="Kategorija" prefWidth="160"/>
+                        <TableColumn fx:id="eqTotalColumn" text="Ukupno" prefWidth="100"/>
+                        <TableColumn fx:id="eqFieldColumn" text="Na terenu" prefWidth="110"/>
+                        <TableColumn fx:id="eqWarehouseColumn" text="U skladištu" prefWidth="110"/>
+                    </columns>
+                </TableView>
+                <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS" styleClass="inner-tabs">
+                    <Tab text="Zaduženo po gradovima">
+                        <TableView fx:id="holdingTable">
+                            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                            <columns>
+                                <TableColumn fx:id="holdCityColumn" text="Grad" prefWidth="200"/>
+                                <TableColumn fx:id="holdEquipmentColumn" text="Oprema" prefWidth="260"/>
+                                <TableColumn fx:id="holdQtyColumn" text="Zaduženo (kom)" prefWidth="140"/>
+                            </columns>
+                        </TableView>
+                    </Tab>
+                    <Tab text="Historija kretanja">
+                        <TableView fx:id="movementTable">
+                            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                            <columns>
+                                <TableColumn fx:id="mvDateColumn" text="Datum" prefWidth="100"/>
+                                <TableColumn fx:id="mvEquipmentColumn" text="Oprema" prefWidth="200"/>
+                                <TableColumn fx:id="mvCityColumn" text="Grad" prefWidth="130"/>
+                                <TableColumn fx:id="mvTypeColumn" text="Tip" prefWidth="100"/>
+                                <TableColumn fx:id="mvQtyColumn" text="Količina" prefWidth="90"/>
+                                <TableColumn fx:id="mvPromotionColumn" text="Promocija" prefWidth="220"/>
+                            </columns>
+                        </TableView>
+                    </Tab>
+                </TabPane>
+            </VBox>
+        </Tab>
+        <Tab text="Proizvodi i gratisi">
+            <VBox styleClass="tab-content" spacing="10">
+                <HBox fx:id="productButtons" spacing="8">
+                    <Button text="Promijeni zalihu" styleClass="primary" onAction="#onAdjustStock"/>
+                </HBox>
+                <TableView fx:id="productTable" prefHeight="260" minHeight="170">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="prNameColumn" text="Proizvod" prefWidth="320"/>
+                        <TableColumn fx:id="prClientColumn" text="Klijent" prefWidth="200"/>
+                        <TableColumn fx:id="prStockColumn" text="Centralna zaliha (kom)" prefWidth="180"/>
+                    </columns>
+                </TableView>
+                <TableView fx:id="changeTable" VBox.vgrow="ALWAYS">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="chDateColumn" text="Datum i vrijeme" prefWidth="160"/>
+                        <TableColumn fx:id="chDeltaColumn" text="Promjena" prefWidth="100"/>
+                        <TableColumn fx:id="chReasonColumn" text="Razlog" prefWidth="280"/>
+                        <TableColumn fx:id="chUserColumn" text="Korisnik" prefWidth="160"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>

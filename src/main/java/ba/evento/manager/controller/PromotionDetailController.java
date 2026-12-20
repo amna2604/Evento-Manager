@@ -54,7 +54,6 @@ public class PromotionDetailController {
         stage.showAndWait();
     }
 
-
     private void reload() {
         reload(promotion.id());
     }
@@ -77,7 +76,6 @@ public class PromotionDetailController {
         notesLabel.setText(hasNotes ? "Opis i napomene: " + promotion.notes() : "");
         notesLabel.setVisible(hasNotes);
         notesLabel.setManaged(hasNotes);
-
 
         editButton.setVisible(Session.isManager());
         editButton.setManaged(Session.isManager());

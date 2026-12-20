@@ -15,11 +15,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
 
 import java.util.List;
 
-/** Kartica "Zavrsni izvjestaj": koordinator pise i predaje, menadzer odobrava ili vraca na doradu. */
 public class ReportTabController {
 
     @FXML
@@ -28,10 +26,6 @@ public class ReportTabController {
     private Label infoLabel;
     @FXML
     private TextArea summaryArea;
-    @FXML
-    private VBox commentBox;
-    @FXML
-    private Label commentLabel;
     @FXML
     private Button saveButton;
     @FXML
@@ -79,11 +73,6 @@ public class ReportTabController {
                     .append(" (").append(Formats.dateTime(report.reviewedAt())).append(").");
         }
         infoLabel.setText(info.toString());
-
-        boolean hasComment = report != null && !Validators.isBlank(report.managerComment());
-        commentBox.setVisible(hasComment);
-        commentBox.setManaged(hasComment);
-        commentLabel.setText(hasComment ? report.managerComment() : "");
     }
 
     private static void setVisible(boolean visible, Button... buttons) {

@@ -43,20 +43,9 @@ public class ReportDao {
                 ReportStatus.PREDAN, LocalDateTime.now(), promotionId);
     }
 
-    /**
-     * Menadzer odobrava ili vraca izvjestaj. Odobren izvjestaj znaci da je promocija zavrsena,
-     * pa se oba podatka mijenjaju zajedno u jednoj transakciji.
-     */
     public void review(long promotionId, ReportStatus decision, long reviewerId, String comment) {
-        Jdbc.inTransaction(con -> {
-            Jdbc.update(con, """
                     UPDATE reports SET status = ?, reviewed_at = ?, reviewer_id = ?, manager_comment = ?
                     WHERE promotion_id = ?""",
                     decision, LocalDateTime.now(), reviewerId, comment, promotionId);
-            if (decision == ReportStatus.ODOBREN) {
-                Jdbc.update(con, "UPDATE promotions SET status = ? WHERE id = ?",
-                        PromotionStatus.ZAVRSENA, promotionId);
             }
-        });
     }
-}

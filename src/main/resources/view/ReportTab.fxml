@@ -15,10 +15,6 @@
         <Pane HBox.hgrow="ALWAYS"/>
     </HBox>
     <Label fx:id="infoLabel" styleClass="muted" wrapText="true"/>
-    <VBox fx:id="commentBox" styleClass="comment-box" spacing="4">
-        <Label text="Komentar menadžera" styleClass="form-label"/>
-        <Label fx:id="commentLabel" wrapText="true"/>
-    </VBox>
     <TextArea fx:id="summaryArea" wrapText="true" VBox.vgrow="ALWAYS"
               promptText="Opišite realizaciju promocije: odziv kupaca, problemi, zapažanja, preporuke..."/>
     <HBox spacing="8" alignment="CENTER_RIGHT">

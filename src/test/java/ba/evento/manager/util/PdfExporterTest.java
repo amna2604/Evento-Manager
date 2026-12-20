@@ -28,7 +28,7 @@ class PdfExporterTest {
         data.add(List.of("Ukupno", "", "", 10 * rows));
         return new TabularReport("Prodaja i podijeljeni gratisi", "Zenica | Decembar 2026",
                 List.of("Datum", "Proizvod", "Grad", "Prodano"), data, Set.of(3), true,
-                List.of("Napomena ispod tabele."));
+                List.of("Napomena ispod tabele."), -1);
     }
 
     @Test

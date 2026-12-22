@@ -185,7 +185,6 @@ public class PromotionsController {
         return text == null || text.isBlank() ? "-" : text;
     }
 
-    /** Pretvara "dd.MM.yyyy." u "yyyyMMdd" da se tekst moze porediti kao datum. */
     private static String toSortKey(String formatted) {
         String[] p = formatted.split("\\.");
         return p.length >= 3 ? p[2] + p[1] + p[0] : formatted;

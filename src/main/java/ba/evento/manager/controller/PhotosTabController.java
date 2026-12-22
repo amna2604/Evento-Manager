@@ -27,7 +27,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-/** Kartica "Fotografije": slike s promocije, povezane s datumom, lokacijom i koordinatorom. */
 public class PhotosTabController {
 
     @FXML

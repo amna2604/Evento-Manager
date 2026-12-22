@@ -163,7 +163,6 @@ public class MainController {
         menu.show(notificationButton, Side.BOTTOM, -230, 6);
     }
 
-    /** broj na zvoncu; kad nema obavijesti, crveni krug se sakrije. */
     private void refreshNotifications() {
         int count = loadNotifications().size();
         badge.setText(String.valueOf(count));
@@ -171,7 +170,6 @@ public class MainController {
         badge.setManaged(count > 0);
     }
 
-    /** ako baza ili promocije jos ne rade, zvonce je prazno umjesto da se aplikacija srusi. */
     private List<Notification> loadNotifications() {
         try {
             return notificationService.forUser(Session.user());

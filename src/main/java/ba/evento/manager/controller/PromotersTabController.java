@@ -24,7 +24,6 @@ import java.math.BigDecimal;
 import java.util.Comparator;
 import java.util.List;
 
-/** Kartica "Promoteri i dnevnice": ko je radio na promociji i koliko mu pripada. */
 public class PromotersTabController {
 
     @FXML
@@ -68,7 +67,6 @@ public class PromotersTabController {
         updateTotal();
     }
 
-    /** Nakon dodavanja ili uklanjanja ponovo se cita promocija da brojac promotera bude tacan. */
     private void refreshAfterChange() {
         Promotion fresh = new PromotionDao().findById(promotion.id()).orElse(promotion);
         show(fresh, true);

@@ -1,12 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="ba.evento.manager.controller.SettingsController" styleClass="page">
     <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
         <Tab fx:id="usersTab" text="Korisnici"/>
+        <Tab fx:id="databaseTab" text="Baza podataka">
+            <VBox styleClass="tab-content" spacing="12">
+                <Label text="Backup baze podataka" styleClass="card-title"/>
+                <Label text="Backup je SQL skripta sa svim podacima (promocije, prodaja, oprema, korisnici...)."
+                       styleClass="muted" wrapText="true"/>
+                <Label fx:id="backupInfo" styleClass="muted" wrapText="true"/>
+                <HBox spacing="8">
+                    <Button text="Napravi backup" styleClass="primary" onAction="#onBackup"/>
+                    <Button text="Sačuvaj kao..." styleClass="secondary" onAction="#onBackupAs"/>
+                </HBox>
+            </VBox>
+        </Tab>
     </TabPane>
 </VBox>

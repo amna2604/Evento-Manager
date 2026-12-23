@@ -82,9 +82,6 @@ public class PromotionDetailController {
 
     }
 
-
-
-
     @FXML
     private void onClose() {
         stage.close();

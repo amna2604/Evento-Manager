@@ -5,7 +5,9 @@ import ba.evento.manager.dao.UserDao;
 import ba.evento.manager.model.City;
 import ba.evento.manager.model.Role;
 import ba.evento.manager.model.User;
+import ba.evento.manager.service.BackupService;
 import ba.evento.manager.service.Session;
+import ba.evento.manager.util.AppPaths;
 import ba.evento.manager.util.DataAccessException;
 import ba.evento.manager.util.Dialogs;
 import ba.evento.manager.util.FormDialog;
@@ -17,6 +19,7 @@ import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
@@ -26,6 +29,10 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
+
+import java.io.File;
+import java.nio.file.Path;
 
 public class SettingsController {
 
@@ -33,16 +40,47 @@ public class SettingsController {
     private TabPane tabs;
     @FXML
     private Tab usersTab;
+    @FXML
+    private Tab databaseTab;
+    @FXML
+    private Label backupInfo;
 
     private final UserDao userDao = new UserDao();
     private final CityDao cityDao = new CityDao();
+    private final BackupService backupService = new BackupService();
 
     @FXML
     private void initialize() {
         if (Session.isManager()) {
             buildUsersTab();
+            backupInfo.setText("Backup se po defaultu čuva u folderu: " + AppPaths.backupDir());
         } else {
-            tabs.getTabs().remove(usersTab);
+            tabs.getTabs().removeAll(usersTab, databaseTab);
+        }
+    }
+
+    // --- backup ---
+
+    @FXML
+    private void onBackup() {
+        Dialogs.run(tabs.getScene().getWindow(), () -> {
+            Path file = backupService.backupToDefaultFolder();
+            Dialogs.info(tabs.getScene().getWindow(), "Backup", "Backup je napravljen:\n" + file);
+        });
+    }
+
+    @FXML
+    private void onBackupAs() {
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Sačuvaj backup");
+        chooser.setInitialFileName("evento-backup.sql");
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("SQL skripta", "*.sql"));
+        File file = chooser.showSaveDialog(tabs.getScene().getWindow());
+        if (file != null) {
+            Dialogs.run(tabs.getScene().getWindow(), () -> {
+                backupService.backupTo(file.toPath());
+                Dialogs.info(tabs.getScene().getWindow(), "Backup", "Backup je napravljen:\n" + file);
+            });
         }
     }
 

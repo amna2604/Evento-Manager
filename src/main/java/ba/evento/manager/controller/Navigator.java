@@ -32,13 +32,16 @@ public final class Navigator {
     private Navigator() {
     }
 
-
     static void register(MainController controller) {
         main = controller;
     }
 
-
     public static void go(View view) {
         main.show(view);
+    }
+
+    public static void openPromotion(long promotionId) {
+        PromotionDetailController.open(main.window(), promotionId);
+        main.reloadCurrent();
     }
 }

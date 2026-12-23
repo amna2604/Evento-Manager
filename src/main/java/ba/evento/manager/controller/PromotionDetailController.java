@@ -72,18 +72,9 @@ public class PromotionDetailController {
         notesLabel.setVisible(hasNotes);
         notesLabel.setManaged(hasNotes);
 
-        statusBox.getChildren().setAll(Chips.status(promotion.status()));
         editButton.setVisible(Session.isManager());
         editButton.setManaged(Session.isManager());
-    }
 
-    @FXML
-    private void onEdit() {
-        PromotionForm.show(stage, promotion).ifPresent(updated ->
-                Dialogs.run(stage, () -> {
-                    promotionDao.update(updated);
-                    reload();
-                }));
     }
 
     @FXML

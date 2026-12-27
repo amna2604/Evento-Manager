@@ -29,6 +29,16 @@ public class PromotionDetailController {
     private HBox statusBox;
     @FXML
     private Button editButton;
+    @FXML
+    private SalesTabController salesController;
+    @FXML
+    private PromotersTabController promotersController;
+    @FXML
+    private EquipmentTabController equipmentController;
+    @FXML
+    private PhotosTabController photosController;
+    @FXML
+    private ReportTabController reportController;
 
     private final PromotionDao promotionDao = new PromotionDao();
     private Promotion promotion;
@@ -46,6 +56,8 @@ public class PromotionDetailController {
         stage.setMinWidth(900);
         stage.setMinHeight(620);
         controller.stage = stage;
+        controller.promotersController.setOnChanged(controller::reload);
+        controller.reportController.setOnChanged(controller::reload);
         controller.reload(promotionId);
         stage.showAndWait();
     }
@@ -57,6 +69,7 @@ public class PromotionDetailController {
     private void reload(long id) {
         promotion = promotionDao.findById(id).orElseThrow();
         stage.setTitle(promotion.title());
+        boolean editable = Session.canEdit(promotion);
 
         titleLabel.setText(promotion.title());
         metaLabel.setText(String.join("  ·  ",
@@ -72,9 +85,24 @@ public class PromotionDetailController {
         notesLabel.setVisible(hasNotes);
         notesLabel.setManaged(hasNotes);
 
+        statusBox.getChildren().setAll(Chips.status(promotion.status()));
         editButton.setVisible(Session.isManager());
         editButton.setManaged(Session.isManager());
 
+        salesController.show(promotion, editable);
+        promotersController.show(promotion, editable);
+        equipmentController.show(promotion, editable);
+        photosController.show(promotion, editable);
+        reportController.show(promotion, editable);
+    }
+
+    @FXML
+    private void onEdit() {
+        PromotionForm.show(stage, promotion).ifPresent(updated ->
+                Dialogs.run(stage, () -> {
+                    promotionDao.update(updated);
+                    reload();
+                }));
     }
 
     @FXML

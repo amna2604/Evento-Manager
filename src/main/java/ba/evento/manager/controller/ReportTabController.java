@@ -15,6 +15,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 
 import java.util.List;
 
@@ -24,6 +25,10 @@ public class ReportTabController {
     private HBox statusBox;
     @FXML
     private Label infoLabel;
+    @FXML
+    private VBox commentBox;
+    @FXML
+    private Label commentLabel;
     @FXML
     private TextArea summaryArea;
     @FXML
@@ -73,6 +78,10 @@ public class ReportTabController {
                     .append(" (").append(Formats.dateTime(report.reviewedAt())).append(").");
         }
         infoLabel.setText(info.toString());
+        boolean hasComment = report != null && !Validators.isBlank(report.managerComment());
+        commentBox.setVisible(hasComment);
+        commentBox.setManaged(hasComment);
+        commentLabel.setText(hasComment ? report.managerComment() : "");
     }
 
     private static void setVisible(boolean visible, Button... buttons) {

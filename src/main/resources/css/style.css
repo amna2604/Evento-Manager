@@ -317,3 +317,142 @@
     -fx-text-fill: #9a90b3;
     -fx-font-size: 12px;
 }
+
+.button.danger {
+    -fx-background-color: transparent;
+    -fx-border-color: -ev-danger;
+    -fx-border-radius: 8;
+    -fx-text-fill: -ev-danger;
+}
+
+.button.danger:hover {
+    -fx-background-color: #fbe1e1;
+}
+
+
+/* ---------- raspored stranice i detalji ---------- */
+
+.page {
+    -fx-padding: 22 26 22 26;
+    -fx-background-color: -ev-bg;
+}
+
+.detail-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.card {
+    -fx-background-color: -ev-surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 14;
+    -fx-padding: 18;
+}
+
+/* ---------- oznake statusa ---------- */
+
+.chip {
+    -fx-background-radius: 12;
+    -fx-padding: 2 10 2 10;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.chip-planirana,
+.chip-nacrt {
+    -fx-background-color: #e8edf4;
+}
+
+.chip-planirana .text,
+.chip-nacrt .text {
+    -fx-fill: #4b5b73;
+}
+
+.chip-u_toku,
+.chip-predan {
+    -fx-background-color: #ece4ff;
+}
+
+.chip-u_toku .text,
+.chip-predan .text {
+    -fx-fill: #5f2fd6;
+}
+
+.chip-zavrsena,
+.chip-odobren {
+    -fx-background-color: #d9f2e6;
+}
+
+.chip-zavrsena .text,
+.chip-odobren .text {
+    -fx-fill: #14764c;
+}
+
+.chip-otkazana,
+.chip-vracen {
+    -fx-background-color: #fbe1e1;
+}
+
+.chip-otkazana .text,
+.chip-vracen .text {
+    -fx-fill: #b02f2f;
+}
+
+/* ---------- tabovi i brojčane kolone ---------- */
+
+.tab-content {
+    -fx-padding: 16;
+    -fx-background-color: -ev-surface;
+}
+
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.tab-pane > .tab-header-area {
+    -fx-padding: 0;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 8 16 8 16;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: -ev-muted;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: -ev-surface;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: -ev-accent;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-background-color: -ev-surface;
+    -fx-background-radius: 0 12 12 12;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 0 12 12 12;
+}
+
+.table-view .numeric-column .table-cell,
+.table-view .numeric-column.table-cell {
+    -fx-alignment: CENTER-RIGHT;
+}
+
+/* ---------- komentar menadžera ---------- */
+
+.comment-box {
+    -fx-background-color: #fdf0dc;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12 10 12;
+}
+
+.comment-box .label {
+    -fx-text-fill: #5a3d0a;
+}

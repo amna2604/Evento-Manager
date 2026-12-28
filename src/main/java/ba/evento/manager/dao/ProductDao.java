@@ -1,6 +1,7 @@
 package ba.evento.manager.dao;
 
 import ba.evento.manager.model.Product;
+import ba.evento.manager.model.StockChange;
 import ba.evento.manager.util.Jdbc;
 
 import java.sql.ResultSet;
@@ -30,5 +31,41 @@ public class ProductDao {
 
     public Optional<Product> findById(long id) {
         return Jdbc.queryOne(SELECT + " WHERE p.id = ?", ProductDao::map, id);
+    }
+
+    public long insert(String name, Long clientId, int stockQty) {
+        return Jdbc.insert("INSERT INTO products (name, client_id, stock_qty) VALUES (?, ?, ?)",
+                name, clientId, stockQty);
+    }
+
+    public void update(long id, String name, Long clientId) {
+        Jdbc.update("UPDATE products SET name = ?, client_id = ? WHERE id = ?", name, clientId, id);
+    }
+
+    public void delete(long id) {
+        Jdbc.update("DELETE FROM products WHERE id = ?", id);
+    }
+
+    public void adjustStock(long productId, int delta, String reason, long userId) {
+        Jdbc.inTransaction(con -> {
+            Jdbc.update(con, "UPDATE products SET stock_qty = stock_qty + ? WHERE id = ?", delta, productId);
+            Jdbc.update(con, "INSERT INTO stock_changes (product_id, delta, reason, user_id) VALUES (?, ?, ?, ?)",
+                    productId, delta, reason, userId);
+        });
+    }
+
+    public List<StockChange> findChanges(long productId) {
+        return Jdbc.query("""
+                SELECT s.id, s.product_id, s.delta, s.reason, s.changed_at, u.full_name
+                FROM stock_changes s LEFT JOIN users u ON u.id = s.user_id
+                WHERE s.product_id = ? ORDER BY s.changed_at DESC, s.id DESC""",
+                rs -> new StockChange(
+                        rs.getLong("id"),
+                        rs.getLong("product_id"),
+                        rs.getInt("delta"),
+                        rs.getString("reason"),
+                        rs.getString("full_name"),
+                        Jdbc.dateTime(rs, "changed_at")),
+                productId);
     }
 }

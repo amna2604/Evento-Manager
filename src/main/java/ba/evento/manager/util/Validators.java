@@ -5,13 +5,69 @@ import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.regex.Pattern;
 
-/** Provjere unosa iz formi. Metode koje vracaju String vracaju poruku o gresci ili null. */
 public final class Validators {
 
     private static final Pattern USERNAME = Pattern.compile("[a-z0-9._]{3,30}");
     private static final Pattern PHONE = Pattern.compile("[0-9+ /\\-]{6,20}");
 
+    private static final Pattern PERSON_NAME = Pattern.compile(
+            "\\p{Lu}\\p{L}+(?:[-'’]\\p{L}+)*(?: \\p{Lu}\\p{L}+(?:[-'’]\\p{L}+)*)+");
+    private static final Pattern CITY_NAME = Pattern.compile("\\p{Lu}\\p{L}+(?:[ -]\\p{L}+)*");
+    private static final Pattern ITEM_NAME = Pattern.compile("[\\p{L}\\p{N}][\\p{L}\\p{N} .,&'’\"()+/%:!–-]*");
+    private static final Pattern GROUPED_NUMBER = Pattern.compile("\\+?\\d{1,3}(\\.\\d{3})+");
+
     private Validators() {
+    }
+
+    public static String normalize(String text) {
+        return text == null ? "" : text.strip().replaceAll("\\s+", " ");
+    }
+
+    public static String personNameError(String text) {
+        String name = normalize(text);
+        if (name.isEmpty()) {
+            return "Unesite ime i prezime.";
+        }
+        if (name.length() > 120 || !PERSON_NAME.matcher(name).matches()) {
+            return "Ime i prezime se unose slovima, s velikim početnim slovom, npr. Amna Bećak.";
+        }
+        return null;
+    }
+
+    public static String cityNameError(String text) {
+        String name = normalize(text);
+        if (name.isEmpty()) {
+            return "Unesite naziv grada.";
+        }
+        if (name.length() > 80 || !CITY_NAME.matcher(name).matches()) {
+            return "Naziv grada se unosi slovima, s velikim početnim slovom, npr. Banja Luka.";
+        }
+        return null;
+    }
+
+    public static String clientNameError(String text) {
+        return itemNameError(text, "klijenta", "Konzum");
+    }
+
+    public static String productNameError(String text) {
+        return itemNameError(text, "proizvoda", "Kafa Aroma 200g");
+    }
+
+    public static String equipmentNameError(String text) {
+        return itemNameError(text, "opreme", "Šator 3x3");
+    }
+
+    private static String itemNameError(String text, String what, String example) {
+        String name = normalize(text);
+        if (name.isEmpty()) {
+            return "Unesite naziv " + what + ".";
+        }
+        boolean hasLetter = name.codePoints().anyMatch(Character::isLetter);
+        long lettersAndDigits = name.codePoints().filter(Character::isLetterOrDigit).count();
+        if (name.length() > 120 || !hasLetter || lettersAndDigits < 2 || !ITEM_NAME.matcher(name).matches()) {
+            return "Naziv " + what + " mora imati najmanje dva znaka i barem jedno slovo, npr. " + example + ".";
+        }
+        return null;
     }
 
     public static boolean isBlank(String value) {
@@ -33,20 +89,22 @@ public final class Validators {
         return null;
     }
 
-    /** Cijeli broj >= 0; prazan ili neispravan unos daje prazan rezultat. */
     public static OptionalInt parseQuantity(String text) {
         if (isBlank(text)) {
             return OptionalInt.empty();
         }
+        String number = normalize(text).replaceFirst("(?i)\\s*kom\\.?$", "");
+        if (GROUPED_NUMBER.matcher(number).matches()) {
+            number = number.replace(".", "");
+        }
         try {
-            int value = Integer.parseInt(text.trim());
+            int value = Integer.parseInt(number);
             return value >= 0 ? OptionalInt.of(value) : OptionalInt.empty();
         } catch (NumberFormatException e) {
             return OptionalInt.empty();
         }
     }
 
-    /** Iznos u KM; prihvata i zarez kao decimalni separator. */
     public static Optional<BigDecimal> parseAmount(String text) {
         if (isBlank(text)) {
             return Optional.empty();

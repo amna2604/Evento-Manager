@@ -5,15 +5,14 @@ import ba.evento.manager.model.Notification;
 import ba.evento.manager.model.Promotion;
 import ba.evento.manager.model.PromotionStatus;
 import ba.evento.manager.model.User;
+import ba.evento.manager.util.Formats;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
 public class NotificationService {
 
-    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd.MM.yyyy.");
     private final PromotionDao promotionDao = new PromotionDao();
 
 
@@ -37,7 +36,7 @@ public class NotificationService {
             if (!mine || !upcoming) {
                 continue;
             }
-            String label = p.title() + " (" + DATE.format(p.date()) + ")";
+            String label = p.title() + " (" + Formats.date(p.date()) + ")";
             if (p.date().equals(today)) {
                 result.add(new Notification("Promocija je danas: " + label, p.id()));
             } else if (p.date().equals(today.plusDays(1))) {

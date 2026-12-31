@@ -77,7 +77,7 @@ public class PromotionsController {
         statusColumn.setCellFactory(col -> Chips.statusCell());
         reportColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().reportStatus()));
         reportColumn.setCellFactory(col -> Chips.reportCell());
-        // datum je tekst "dd.MM.yyyy.", pa se sortira po stvarnom datumu
+        // datum je tekst "dd/MM/yyyy", pa se sortira po stvarnom datumu
         dateColumn.setComparator((a, b) -> toSortKey(a).compareTo(toSortKey(b)));
 
         newButton.setGraphic(Icons.of("plus", 16));
@@ -186,7 +186,7 @@ public class PromotionsController {
     }
 
     private static String toSortKey(String formatted) {
-        String[] p = formatted.split("\\.");
+        String[] p = formatted.split("/");
         return p.length >= 3 ? p[2] + p[1] + p[0] : formatted;
     }
 }

@@ -17,7 +17,6 @@
         <ToggleGroup fx:id="navGroup"/>
     </fx:define>
 
-    <!-- lijevo: logo, meni i kartica korisnika -->
     <left>
         <VBox styleClass="sidebar" prefWidth="236" minWidth="236" maxWidth="236">
             <HBox fx:id="brandBox" styleClass="brand" alignment="CENTER_LEFT" spacing="10"/>
@@ -39,7 +38,7 @@
             </VBox>
             <Region VBox.vgrow="ALWAYS"/>
             <HBox styleClass="user-card" alignment="CENTER_LEFT" spacing="12">
-                <Label fx:id="avatar" styleClass="avatar" alignment="CENTER" minWidth="38" minHeight="38"/>
+                <StackPane fx:id="avatarBox" minWidth="38" minHeight="38"/>
                 <VBox spacing="1">
                     <Label fx:id="userName" styleClass="user-name"/>
                     <Label fx:id="userRole" styleClass="user-role"/>
@@ -48,7 +47,6 @@
         </VBox>
     </left>
 
-    <!-- desno: gornja traka i prostor u kojem se mijenjaju ekrani -->
     <center>
         <VBox>
             <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="10">

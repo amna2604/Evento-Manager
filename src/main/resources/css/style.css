@@ -1,5 +1,3 @@
-/* Evento Manager - stilovi. Boje se definisu na .root pa tamna tema samo mijenja varijable. */
-
 .root {
     -ev-bg: #f4f1fa;
     -ev-surface: #ffffff;
@@ -522,6 +520,26 @@
 .photo-tile {
     -fx-cursor: hand;
 }
+
+.button.folder-tile {
+    -fx-background-color: -ev-surface-alt;
+    -fx-background-radius: 12;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 14 16 14 16;
+}
+
+.button.folder-tile:hover,
+.button.folder-tile:focused {
+    -fx-border-color: -ev-accent;
+}
+
+.button.folder-tile .icon {
+    -fx-stroke: -ev-accent;
+    -fx-stroke-width: 1.4;
+}
+
 
 .comment-box {
     -fx-background-color: #fdf0dc;

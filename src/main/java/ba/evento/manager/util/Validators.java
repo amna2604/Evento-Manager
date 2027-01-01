@@ -1,7 +1,6 @@
 package ba.evento.manager.util;
 
 import java.math.BigDecimal;
-import java.util.Locale;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.regex.Pattern;
@@ -10,11 +9,8 @@ public final class Validators {
 
     private static final Pattern USERNAME = Pattern.compile("[a-z0-9._]{3,30}");
     private static final Pattern PHONE = Pattern.compile("^\\+?[0-9][0-9 /\\-]{5,19}$");
-    private static final Pattern PERSON_NAME = Pattern.compile("^[\\p{L}]+(?:['-][\\p{L}]+)*(?:\\s+[\\p{L}]+(?:['-][\\p{L}]+)*)+$");
-    private static final Locale LOCALE_BS = Locale.forLanguageTag("bs-BA");
-
     private static final Pattern PERSON_NAME = Pattern.compile(
-            "\\p{Lu}\\p{L}+(?:[-'’]\\p{L}+)*(?: \\p{Lu}\\p{L}+(?:[-'’]\\p{L}+)*)+");
+            "\\p{Lu}\\p{L}*(?:[-'’]\\p{L}+)*(?: \\p{Lu}\\p{L}*(?:[-'’]\\p{L}+)*)+");
     private static final Pattern CITY_NAME = Pattern.compile("\\p{Lu}\\p{L}+(?:[ -]\\p{L}+)*");
     private static final Pattern ITEM_NAME = Pattern.compile("[\\p{L}\\p{N}][\\p{L}\\p{N} .,&'’\"()+/%:!–-]*");
     private static final Pattern GROUPED_NUMBER = Pattern.compile("\\+?\\d{1,3}(\\.\\d{3})+");
@@ -75,48 +71,6 @@ public final class Validators {
 
     public static boolean isBlank(String value) {
         return value == null || value.isBlank();
-    }
-
-    /** Uklanja visak razmaka i postavlja veliko pocetno slovp za svaku rijec (podrzava i '-' i '''). */
-    public static String normalize(String value) {
-        if (value == null) {
-            return "";
-        }
-        String trimmed = value.trim().replaceAll("\\s+", " ");
-        if (trimmed.isEmpty()) {
-            return "";
-        }
-
-        StringBuilder result = new StringBuilder(trimmed.length());
-        boolean capitalizeNext = true;
-        for (int i = 0; i < trimmed.length(); i++) {
-            char ch = trimmed.charAt(i);
-            if (ch == ' ' || ch == '-' || ch == '\'') {
-                result.append(ch);
-                capitalizeNext = true;
-            } else if (capitalizeNext) {
-                result.append(String.valueOf(ch).toUpperCase(LOCALE_BS));
-                capitalizeNext = false;
-            } else {
-                result.append(String.valueOf(ch).toLowerCase(LOCALE_BS));
-            }
-        }
-        return result.toString();
-    }
-
-    public static String personNameError(String value) {
-        String normalized = normalize(value);
-        if (normalized.isEmpty()) {
-            return "Unesite ime i prezime.";
-        }
-        String[] parts = normalized.split(" ");
-        if (parts.length < 2) {
-            return "Unesite i ime i prezime (minimalno dvije riječi).";
-        }
-        if (!PERSON_NAME.matcher(normalized).matches()) {
-            return "Ime i prezime može sadržavati samo slova.";
-        }
-        return null;
     }
 
     public static boolean isValidUsername(String username) {

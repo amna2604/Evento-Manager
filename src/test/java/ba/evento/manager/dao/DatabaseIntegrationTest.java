@@ -1,5 +1,6 @@
 package ba.evento.manager.dao;
 
+import ba.evento.manager.model.Role;
 import ba.evento.manager.model.User;
 import ba.evento.manager.util.Database;
 import org.junit.jupiter.api.Assertions;
@@ -107,4 +108,26 @@ class DatabaseIntegrationTest {
         promotionDao.delete(promotionId);
         assertTrue(dao.findByPromotion(promotionId).isEmpty());
     }
+
+    @Test
+    void userWithPhotoCanBeInsertedUpdatedAndDeleted() {
+        UserDao dao = new UserDao();
+        long cityId = new CityDao().findAll().get(0).id();
+        long id = dao.insert("test.brisanje", "hash", "Test Brisanje", Role.KOORDINATOR, cityId, "slika.jpg");
+        assertEquals("slika.jpg", dao.findById(id).orElseThrow().photo());
+
+        dao.update(id, "Test Izmjena", Role.KOORDINATOR, cityId, false, "nova.jpg");
+        assertEquals("nova.jpg", dao.findById(id).orElseThrow().photo());
+
+        PromotionDao promotions = new PromotionDao();
+        long managerId = dao.findByUsername("menadzer").orElseThrow().id();
+        long promotionId = promotions.insert(Promotion.create("Test koordinator", new ClientDao().findAll().get(0).id(),
+                cityId, null, LocalDate.now(), id, null, 1, BigDecimal.TEN), managerId);
+        assertEquals(1, dao.countOpenPromotions(id));
+        dao.delete(id);
+        assertTrue(dao.findById(id).isEmpty());
+        assertEquals(null, promotions.findById(promotionId).orElseThrow().coordinatorId());
+        promotions.delete(promotionId);
+    }
+
 }

@@ -41,6 +41,10 @@ public final class Navigator {
         main.show(view);
     }
 
+    static void refreshUser() {
+        main.showUser();
+    }
+
     public static void openPromotion(long promotionId) {
         PromotionDetailController.open(main.window(), promotionId);
         main.reloadCurrent();

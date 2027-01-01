@@ -53,13 +53,13 @@ public class UserDao {
 
     public long insert(String username, String passwordHash, String fullName, Role role, Long cityId, String photo) {
         return Jdbc.insert("""
-                INSERT INTO users (username, password_hash, full_name, role, city_id)
-                VALUES (?, ?, ?, ?, ?)""", username, passwordHash, fullName, role, cityId);
+                INSERT INTO users (username, password_hash, full_name, role, city_id, photo)
+                VALUES (?, ?, ?, ?, ?, ?)""", username, passwordHash, fullName, role, cityId, photo);
     }
 
     public void update(long id, String fullName, Role role, Long cityId, boolean active, String photo) {
-        Jdbc.update("UPDATE users SET full_name = ?, role = ?, city_id = ?, active = ? WHERE id = ?",
-                fullName, role, cityId, active, id);
+        Jdbc.update("UPDATE users SET full_name = ?, role = ?, city_id = ?, active = ?, photo = ? WHERE id = ?",
+                fullName, role, cityId, active, photo, id);
     }
 
     public void delete(long id) {

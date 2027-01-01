@@ -79,6 +79,8 @@ public final class FormDialog {
                 errorLabel.setText(error);
                 errorLabel.setManaged(true);
                 errorLabel.setVisible(true);
+                // prozor se povećava za poruku, inače prekrije dugmad na dnu
+                dialog.getDialogPane().getScene().getWindow().sizeToScene();
                 event.consume();
             }
         });

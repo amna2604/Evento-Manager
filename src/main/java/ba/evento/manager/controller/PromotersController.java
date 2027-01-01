@@ -5,10 +5,12 @@ import ba.evento.manager.dao.PromoterDao;
 import ba.evento.manager.model.City;
 import ba.evento.manager.model.Promoter;
 import ba.evento.manager.service.Session;
+import ba.evento.manager.util.Avatars;
 import ba.evento.manager.util.Dialogs;
 import ba.evento.manager.util.Formats;
 import ba.evento.manager.util.FormDialog;
 import ba.evento.manager.util.Icons;
+import ba.evento.manager.util.PhotoPicker;
 import ba.evento.manager.util.Validators;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -59,6 +61,7 @@ public class PromotersController {
     @FXML
     private void initialize() {
         nameColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().fullName()));
+        nameColumn.setCellFactory(c -> Avatars.nameCell(Promoter::photo));
         phoneColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(
                 c.getValue().phone() == null ? "-" : c.getValue().phone()));
         cityColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().cityName()));
@@ -110,6 +113,8 @@ public class PromotersController {
     private void edit(Promoter existing) {
         FormDialog form = new FormDialog(existing == null ? "Novi promotor" : "Izmjena promotora",
                 table.getScene().getWindow());
+        PhotoPicker photo = form.add("Fotografija *", new PhotoPicker(
+                existing == null ? null : existing.photo(), existing == null ? null : existing.fullName()));
         TextField name = form.add("Ime i prezime", new TextField(existing == null ? "" : existing.fullName()));
         TextField phone = form.add("Telefon", new TextField(existing == null || existing.phone() == null ? "" : existing.phone()));
         ComboBox<City> city = form.add("Grad", new ComboBox<>());
@@ -124,22 +129,26 @@ public class PromotersController {
         active.setSelected(existing == null || existing.active());
 
         boolean ok = form.showAndConfirm("Spremi", () -> {
-            if (Validators.isBlank(name.getText())) {
-                return "Unesite ime i prezime.";
+            String nameError = Validators.personNameError(name.getText());
+            if (nameError != null) {
+                return nameError;
             }
             if (!Validators.isValidPhone(phone.getText())) {
                 return "Telefon nije u ispravnom formatu.";
             }
-            return city.getValue() == null ? "Izaberite grad." : null;
+            return city.getValue() == null ? "Izaberite grad." : photo.error();
         });
         if (ok) {
             String phoneText = Validators.isBlank(phone.getText()) ? null : phone.getText().trim();
             Dialogs.run(table.getScene().getWindow(), () -> {
-                if (existing == null) {
-                    dao.insert(name.getText().trim(), phoneText, city.getValue().id());
-                } else {
-                    dao.update(existing.id(), name.getText().trim(), phoneText, city.getValue().id(), active.isSelected());
-                }
+                String fullName = Validators.normalize(name.getText());
+                photo.save(fileName -> {
+                    if (existing == null) {
+                        dao.insert(fullName, phoneText, city.getValue().id(), fileName);
+                    } else {
+                        dao.update(existing.id(), fullName, phoneText, city.getValue().id(), active.isSelected(), fileName);
+                    }
+                });
                 reload();
             });
         }

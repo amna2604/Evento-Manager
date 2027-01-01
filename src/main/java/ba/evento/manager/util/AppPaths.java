@@ -19,6 +19,11 @@ public final class AppPaths {
         return ensure(dataDir().resolve("photos"));
     }
 
+    /** Fotografije korisnika i promotera (odvojene od fotografija s promocija). */
+    public static Path profilePhotosDir() {
+        return ensure(dataDir().resolve("profiles"));
+    }
+
     public static Path backupDir() {
         return ensure(dataDir().resolve("backup"));
     }

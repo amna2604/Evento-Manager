@@ -32,6 +32,8 @@
                               maxWidth="Infinity" graphicTextGap="14"/>
                 <ToggleButton fx:id="navReports" text="Izvještaji" toggleGroup="$navGroup" styleClass="nav-button"
                               maxWidth="Infinity" graphicTextGap="14"/>
+                <ToggleButton fx:id="navDatabase" text="Baza podataka" toggleGroup="$navGroup" styleClass="nav-button"
+                              maxWidth="Infinity" graphicTextGap="14"/>
                 <ToggleButton fx:id="navSettings" text="Postavke" toggleGroup="$navGroup" styleClass="nav-button"
                               maxWidth="Infinity" graphicTextGap="14"/>
             </VBox>
@@ -56,7 +58,7 @@
                     <Button fx:id="notificationButton" styleClass="icon-button" onAction="#onNotifications"/>
                     <Label fx:id="badge" styleClass="badge" StackPane.alignment="TOP_RIGHT" mouseTransparent="true"/>
                 </StackPane>
-                <Button fx:id="themeButton" styleClass="theme-button" onAction="#onToggleTheme"/>
+                <ToggleButton fx:id="themeToggle" styleClass="theme-toggle" onAction="#onToggleTheme"/>
                 <Button fx:id="logoutButton" text="Odjavi" styleClass="logout-button" onAction="#onLogout"
                         graphicTextGap="8"/>
             </HBox>

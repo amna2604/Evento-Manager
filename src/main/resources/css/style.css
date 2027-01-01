@@ -237,6 +237,79 @@
     -fx-stroke: -ev-danger;
 }
 
+/* prekidač teme: sunce / mjesec */
+
+.theme-toggle {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.theme-track {
+    -fx-background-color: -ev-surface;
+    -fx-background-radius: 15;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 15;
+}
+
+.theme-toggle:hover .theme-track,
+.theme-toggle:focused .theme-track {
+    -fx-border-color: -ev-accent;
+}
+
+.theme-thumb {
+    -fx-fill: -ev-accent;
+}
+
+.theme-track .icon {
+    -fx-stroke: -ev-muted;
+}
+
+.theme-toggle:selected .theme-moon .icon,
+.theme-toggle .theme-sun .icon {
+    -fx-stroke: white;
+}
+
+.theme-toggle:selected .theme-sun .icon {
+    -fx-stroke: -ev-muted;
+}
+
+/* meni zvonca */
+
+.notification-panel {
+    -fx-background-color: -ev-surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 14;
+    -fx-padding: 0 0 8 0;
+    -fx-effect: dropshadow(gaussian, rgba(20, 10, 50, 0.35), 24, 0.0, 0, 6);
+}
+
+.notification-header {
+    -fx-padding: 14 16 12 16;
+    -fx-border-color: transparent transparent -ev-border transparent;
+}
+
+.notification-list,
+.notification-list > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.notification-row {
+    -fx-padding: 11 16 11 16;
+    -fx-cursor: hand;
+}
+
+.notification-row:hover {
+    -fx-background-color: -ev-surface-alt;
+}
+
+.notification-empty {
+    -fx-padding: 26 16 22 16;
+}
+
 /* ---------- ikone ---------- */
 
 .icon {

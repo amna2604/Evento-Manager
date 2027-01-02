@@ -5,6 +5,7 @@ import ba.evento.manager.model.Notification;
 import ba.evento.manager.model.User;
 import ba.evento.manager.service.NotificationService;
 import ba.evento.manager.service.Session;
+import ba.evento.manager.util.Avatars;
 import ba.evento.manager.util.Branding;
 import ba.evento.manager.util.Dialogs;
 import ba.evento.manager.util.Icons;
@@ -48,7 +49,7 @@ public class MainController {
     @FXML
     private Label userRole;
     @FXML
-    private Label avatar;
+    private StackPane avatarBox;
     @FXML
     private Label badge;
     @FXML
@@ -113,10 +114,7 @@ public class MainController {
 
         showBrand();
 
-        User user = Session.user();
-        userName.setText(user.fullName());
-        userRole.setText(user.role().label() + (user.cityName() != null ? " · " + user.cityName() : ""));
-        avatar.setText(initials(user.fullName()));
+        showUser();
 
         navGroup.selectedToggleProperty().addListener((obs, old, now) -> {
             if (now == null) {
@@ -128,6 +126,14 @@ public class MainController {
         navHome.setSelected(true);
         refreshNotifications();
     }
+
+    void showUser() {
+        User user = Session.user();
+        userName.setText(user.fullName());
+        userRole.setText(user.role().label() + (user.cityName() != null ? " · " + user.cityName() : ""));
+        avatarBox.getChildren().setAll(Avatars.of(user.photo(), user.fullName(), 38));
+    }
+
 
     void show(Navigator.View view) {
         Toggle toggle = views.entrySet().stream()
@@ -248,13 +254,4 @@ public class MainController {
         brandBox.getChildren().addAll(star, new VBox(-2, name1, name2));
     }
 
-    private static String initials(String fullName) {
-        StringBuilder sb = new StringBuilder();
-        for (String part : fullName.trim().split("\\s+")) {
-            if (!part.isEmpty() && sb.length() < 2) {
-                sb.append(Character.toUpperCase(part.charAt(0)));
-            }
-        }
-        return sb.toString();
-    }
 }

@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS users (
     role          VARCHAR(20)  NOT NULL,
     city_id       BIGINT NULL,
     active        TINYINT(1)   NOT NULL DEFAULT 1,
+    photo         VARCHAR(255) NULL,
     created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_users_city FOREIGN KEY (city_id) REFERENCES cities (id) ON DELETE SET NULL
     ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
@@ -28,6 +29,7 @@ CREATE TABLE IF NOT EXISTS promoters (
     phone     VARCHAR(30)  NULL,
     city_id   BIGINT       NOT NULL,
     active    TINYINT(1)   NOT NULL DEFAULT 1,
+    photo     VARCHAR(255) NULL,
     CONSTRAINT fk_promoters_city FOREIGN KEY (city_id) REFERENCES cities (id)
     ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
 
@@ -54,7 +56,8 @@ CREATE TABLE IF NOT EXISTS equipment (
                                          id        BIGINT AUTO_INCREMENT PRIMARY KEY,
                                          name      VARCHAR(120) NOT NULL UNIQUE,
     category  VARCHAR(60)  NULL,
-    total_qty INT          NOT NULL DEFAULT 0
+    total_qty INT          NOT NULL DEFAULT 0,
+    active    TINYINT(1)   NOT NULL DEFAULT 1
     ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
 
 CREATE TABLE IF NOT EXISTS promotions (

@@ -48,23 +48,27 @@ public class Main extends Application {
     public static void showLogin() {
         Session.end();
         ViewLoader.Loaded<LoginController> login = ViewLoader.load("LoginView");
-        setRoot(login.root(), 1000, 640, false);
+        setRoot(login.root());
     }
 
     public static void showMain() {
         ViewLoader.Loaded<?> main = ViewLoader.load("MainView");
-        setRoot(main.root(), 1320, 820, true);
+        setRoot(main.root());
     }
 
-    private static void setRoot(Parent root, double width, double height, boolean resizable) {
+    private static void setRoot(Parent root) {
         Theme.apply(root);
-        Scene scene = new Scene(root, width, height);
-        primaryStage.setScene(scene);
-        primaryStage.setResizable(resizable);
-        primaryStage.setMinWidth(resizable ? 1100 : width);
-        primaryStage.setMinHeight(resizable ? 700 : height);
-        primaryStage.sizeToScene();
-        primaryStage.centerOnScreen();
+        Scene scene = primaryStage.getScene();
+        if (scene == null) {
+            // Prvo prikazivanje: 1320x820 vrijedi samo ako korisnik "odmaksimizira" prozor.
+            primaryStage.setScene(new Scene(root, 1320, 820));
+            primaryStage.setMinWidth(1100);
+            primaryStage.setMinHeight(700);
+            primaryStage.setMaximized(true);
+        } else {
+            // Mijenja se samo sadržaj, pa prozor zadržava trenutnu veličinu.
+            scene.setRoot(root);
+        }
     }
 
     public static void openFile(Path file) {

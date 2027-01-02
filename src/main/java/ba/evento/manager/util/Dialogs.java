@@ -43,10 +43,6 @@ public final class Dialogs {
         return dialog.showAndWait();
     }
 
-    /**
-     * Izvrsava akciju i greske prikazuje korisniku umjesto da ih "proguta" konzola.
-     * IllegalArgumentException nosi poruku za korisnika (npr. neispravan unos).
-     */
     public static void run(Window owner, Runnable action) {
         try {
             action.run();

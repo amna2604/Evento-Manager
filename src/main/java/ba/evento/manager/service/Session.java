@@ -32,6 +32,14 @@ public final class Session {
         return isManager() ? null : user().cityId();
     }
 
+    public static boolean canRecordEquipment() {
+        return isManager();
+    }
+
+    public static boolean canEditFreeItems() {
+        return isManager();
+    }
+
     public static boolean canEdit(ba.evento.manager.model.Promotion promotion) {
         if (promotion.isLocked()) {
             return false;

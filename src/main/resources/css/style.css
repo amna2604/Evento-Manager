@@ -872,3 +872,17 @@
 .table-view .numeric-column.table-cell {
     -fx-alignment: CENTER-RIGHT;
 }
+
+
+.button.row-delete {
+    -fx-background-color: transparent;
+    -fx-padding: 5;
+}
+
+.button.row-delete .icon {
+    -fx-stroke: -ev-danger;
+}
+
+.button.row-delete:hover {
+    -fx-background-color: -ev-selection;
+}

@@ -2,6 +2,7 @@ package ba.evento.manager.controller;
 
 import ba.evento.manager.dao.PromotionDao;
 import ba.evento.manager.model.Promotion;
+import ba.evento.manager.model.PromotionStatus;
 import ba.evento.manager.service.Session;
 import ba.evento.manager.util.Chips;
 import ba.evento.manager.util.Dialogs;
@@ -27,6 +28,8 @@ public class PromotionDetailController {
     private Label notesLabel;
     @FXML
     private HBox statusBox;
+    @FXML
+    private HBox actionsBox;
     @FXML
     private Button editButton;
 
@@ -89,7 +92,7 @@ public class PromotionDetailController {
         buildActions();
         editButton.setVisible(Session.isManager());
         editButton.setManaged(Session.isManager());
-
+        boolean editable = Session.isManager() || Session.canEdit(promotion);
         salesController.show(promotion, editable);
         promotersController.show(promotion, editable);
         equipmentController.show(promotion, editable);

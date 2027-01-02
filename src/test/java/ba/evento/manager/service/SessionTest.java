@@ -62,6 +62,16 @@ class SessionTest {
     }
 
     @Test
+    void onlyManagerRecordsEquipmentAndFreeItems() {
+        Session.start(user(Role.MENADZER, null));
+        assertTrue(Session.canRecordEquipment());
+        assertTrue(Session.canEditFreeItems());
+        Session.start(user(Role.KOORDINATOR, 2L));
+        assertFalse(Session.canRecordEquipment());
+        assertFalse(Session.canEditFreeItems());
+    }
+
+    @Test
     void lockedPromotionCannotBeEdited() {
         Session.start(user(Role.MENADZER, null));
         assertFalse(Session.canEdit(lockedPromotion(5L)));

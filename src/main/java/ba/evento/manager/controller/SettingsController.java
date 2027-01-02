@@ -46,7 +46,6 @@ public class SettingsController {
         }
     }
 
-    // --- korisnici ---
 
     private void buildUsersTab() {
         TableView<User> table = new TableView<>();
@@ -125,9 +124,10 @@ public class SettingsController {
             try {
                 if (existing == null) {
                     userDao.insert(username.getText().trim(), PasswordHasher.hash(password.getText()),
-                            fullName.getText().trim(), role.getValue(), cityId);
+                            fullName.getText().trim(), role.getValue(), cityId, null);
                 } else {
-                    userDao.update(existing.id(), fullName.getText().trim(), role.getValue(), cityId, active.isSelected());
+                    userDao.update(existing.id(), fullName.getText().trim(), role.getValue(), cityId,
+                            active.isSelected(), existing.photo());
                 }
             } catch (DataAccessException e) {
                 throw new IllegalArgumentException("Korisničko ime \"" + username.getText().trim() + "\" već postoji.");

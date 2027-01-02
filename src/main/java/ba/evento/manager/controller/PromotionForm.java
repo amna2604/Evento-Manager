@@ -10,6 +10,7 @@ import ba.evento.manager.model.Role;
 import ba.evento.manager.model.User;
 import ba.evento.manager.util.AppConfig;
 import ba.evento.manager.util.FormDialog;
+import ba.evento.manager.util.DateInputs;
 import ba.evento.manager.util.Formats;
 import ba.evento.manager.util.Validators;
 import javafx.scene.control.ComboBox;
@@ -45,8 +46,7 @@ final class PromotionForm {
         title.setPromptText("Ostavite prazno za automatski naziv (Klijent – Grad)");
         TextField location = form.add("Lokacija", new TextField());
         location.setPromptText("Npr. Konzum Zenica, Fra Ivana Jukića 2");
-        DatePicker date = form.add("Datum", new DatePicker(LocalDate.now().plusDays(7)));
-        ComboBox<User> coordinator = form.add("Koordinator", new ComboBox<>());
+        DatePicker date = form.add("Datum", DateInputs.create(LocalDate.now().plusDays(7)));        ComboBox<User> coordinator = form.add("Koordinator", new ComboBox<>());
         Label coordinatorHint = new Label("Koordinator iz grada održavanja dobija obavijest i bira promotere.");
         coordinatorHint.getStyleClass().add("muted");
         coordinatorHint.setWrapText(true);
@@ -95,8 +95,8 @@ final class PromotionForm {
             if (city.getValue() == null) {
                 return "Izaberite grad.";
             }
-            if (date.getValue() == null) {
-                return "Izaberite datum održavanja.";
+            if (DateInputs.commit(date) == null) {
+                return "Unesite datum održavanja u formatu " + DateInputs.FORMAT_HINT + ".";
             }
             if (coordinator.getItems().size() > 1
                     && (coordinator.getValue() == null || coordinator.getValue().id() == 0)) {
@@ -104,7 +104,7 @@ final class PromotionForm {
             }
             if (coordinator.getItems().size() <= 1) {
                 return "Grad " + city.getValue().name() + " nema koordinatora. Prvo dodajte korisnika "
-                        + "s ulogom Koordinator (Postavke > Korisnici).";
+                        + "s ulogom Koordinator (Baza podataka > Korisnici).";
             }
             if (Validators.parseAmount(allowance.getText()).isEmpty()) {
                 return "Unesite ispravan iznos dnevnice.";

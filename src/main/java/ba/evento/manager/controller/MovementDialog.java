@@ -5,6 +5,7 @@ import ba.evento.manager.model.Equipment;
 import ba.evento.manager.model.MovementType;
 import ba.evento.manager.model.Promotion;
 import ba.evento.manager.service.StockService;
+import ba.evento.manager.util.DateInputs;
 import ba.evento.manager.util.Dialogs;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
@@ -38,8 +39,7 @@ final class MovementDialog {
             form.add("Promocija", new Label(promotion.title()));
         }
         TextField qty = form.add("Količina", new TextField("1"));
-        DatePicker date = form.add("Datum", new DatePicker(LocalDate.now()));
-        TextField note = form.add("Napomena", new TextField());
+        DatePicker date = form.add("Datum", DateInputs.create(LocalDate.now()));        TextField note = form.add("Napomena", new TextField());
         equipment.setMaxWidth(Double.MAX_VALUE);
         type.setMaxWidth(Double.MAX_VALUE);
         city.setMaxWidth(Double.MAX_VALUE);
@@ -51,8 +51,8 @@ final class MovementDialog {
             if (promotion == null && city.getValue() == null) {
                 return "Izaberite grad.";
             }
-            if (date.getValue() == null) {
-                return "Izaberite datum.";
+            if (DateInputs.commit(date) == null) {
+                return "Unesite datum u formatu " + DateInputs.FORMAT_HINT + ".";
             }
             int amount = SimpleForm.parseQty(qty.getText());
             if (amount < 0) {

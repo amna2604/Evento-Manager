@@ -1,0 +1,65 @@
+package ba.evento.manager.util;
+
+import ba.evento.manager.model.PromotionStatus;
+import ba.evento.manager.model.ReportStatus;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
+import javafx.util.StringConverter;
+
+import java.util.Locale;
+
+public final class Chips {
+
+    private Chips() {
+    }
+
+    public static Label status(PromotionStatus status) {
+        return chip(status.label(), "chip-" + status.name().toLowerCase(Locale.ROOT));
+    }
+
+    public static Label report(ReportStatus status) {
+        return chip(status.label(), "chip-" + status.name().toLowerCase(Locale.ROOT));
+    }
+
+    private static Label chip(String text, String styleClass) {
+        Label label = new Label(text);
+        label.getStyleClass().addAll("chip", styleClass);
+        return label;
+    }
+
+    public static <S> TableCell<S, PromotionStatus> statusCell() {
+        return new TableCell<>() {
+            @Override
+            protected void updateItem(PromotionStatus item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(null);
+                setGraphic(empty || item == null ? null : status(item));
+            }
+        };
+    }
+
+    public static <S> TableCell<S, ReportStatus> reportCell() {
+        return new TableCell<>() {
+            @Override
+            protected void updateItem(ReportStatus item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(null);
+                setGraphic(empty || item == null ? null : report(item));
+            }
+        };
+    }
+
+    public static StringConverter<Integer> integerConverter() {
+        return new StringConverter<>() {
+            @Override
+            public String toString(Integer value) {
+                return value == null ? "" : value.toString();
+            }
+
+            @Override
+            public Integer fromString(String text) {
+                return Validators.parseQuantity(text).orElse(-1);
+            }
+        };
+    }
+}

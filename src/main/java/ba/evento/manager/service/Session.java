@@ -28,12 +28,16 @@ public final class Session {
         return user().isManager();
     }
 
-    public static boolean canEditFreeItems() {
+    public static Long cityScope() {
+        return isManager() ? null : user().cityId();
+    }
+
+    public static boolean canRecordEquipment() {
         return isManager();
     }
 
-    public static Long cityScope() {
-        return isManager() ? null : user().cityId();
+    public static boolean canEditFreeItems() {
+        return isManager();
     }
 
     public static boolean canEdit(ba.evento.manager.model.Promotion promotion) {
@@ -43,3 +47,4 @@ public final class Session {
         return isManager() || (user().cityId() != null && user().cityId() == promotion.cityId());
     }
 }
+

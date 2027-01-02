@@ -13,7 +13,6 @@ import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -30,7 +29,7 @@ public class PromotionDetailController {
     @FXML
     private HBox statusBox;
     @FXML
-    private FlowPane actionsBox;
+    private HBox actionsBox;
     @FXML
     private Button editButton;
 
@@ -74,7 +73,6 @@ public class PromotionDetailController {
     private void reload(long id) {
         promotion = promotionDao.findById(id).orElseThrow();
         stage.setTitle(promotion.title());
-        boolean editable = Session.canEdit(promotion);
 
         titleLabel.setText(promotion.title());
         metaLabel.setText(String.join("  ·  ",
@@ -94,7 +92,7 @@ public class PromotionDetailController {
         buildActions();
         editButton.setVisible(Session.isManager());
         editButton.setManaged(Session.isManager());
-
+        boolean editable = Session.isManager() || Session.canEdit(promotion);
         salesController.show(promotion, editable);
         promotersController.show(promotion, editable);
         equipmentController.show(promotion, editable);

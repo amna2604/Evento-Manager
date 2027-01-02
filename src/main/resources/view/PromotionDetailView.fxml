@@ -4,7 +4,6 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
-<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
@@ -21,21 +20,13 @@
         </HBox>
         <Label fx:id="metaLabel" styleClass="muted" wrapText="true"/>
         <Label fx:id="notesLabel" wrapText="true"/>
-        <FlowPane fx:id="actionsBox" hgap="8" vgap="8"/>
     </VBox>
-
     <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
         <Tab text="Prodaja i gratisi">
             <fx:include fx:id="sales" source="SalesTab.fxml"/>
         </Tab>
-        <Tab text="Promoteri i dnevnice">
-            <fx:include fx:id="promoters" source="PromotersTab.fxml"/>
-        </Tab>
         <Tab text="Oprema">
             <fx:include fx:id="equipment" source="EquipmentTab.fxml"/>
-        </Tab>
-        <Tab text="Fotografije">
-            <fx:include fx:id="photos" source="PhotosTab.fxml"/>
         </Tab>
         <Tab text="Završni izvještaj">
             <fx:include fx:id="report" source="ReportTab.fxml"/>

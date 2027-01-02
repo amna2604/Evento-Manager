@@ -1,27 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
-<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="ba.evento.manager.controller.SettingsController" styleClass="page">
-    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
-        <Tab text="Moj račun">
-            <VBox styleClass="tab-content" spacing="12" maxWidth="420">
-                <Label fx:id="accountInfo" styleClass="row-title"/>
-                <Label text="Promjena lozinke" styleClass="card-title"/>
-                <PasswordField fx:id="oldPassword" promptText="Trenutna lozinka"/>
-                <PasswordField fx:id="newPassword" promptText="Nova lozinka (najmanje 6 znakova)"/>
-                <PasswordField fx:id="repeatPassword" promptText="Ponovite novu lozinku"/>
-                <HBox>
-                    <Button text="Promijeni lozinku" styleClass="primary" onAction="#onChangePassword"/>
-                </HBox>
-            </VBox>
-        </Tab>
+    <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab fx:id="usersTab" text="Korisnici"/>
     </TabPane>
 </VBox>

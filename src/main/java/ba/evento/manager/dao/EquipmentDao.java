@@ -14,6 +14,8 @@ import java.util.List;
 
 public class EquipmentDao {
 
+
+
     public record CityOption(long id, String name) {
         @Override
         public String toString() {
@@ -103,6 +105,7 @@ public class EquipmentDao {
                 FROM equipment_movements WHERE equipment_id = ? AND city_id = ?""", equipmentId, cityId);
     }
 
+
     public void addMovement(long equipmentId, Long promotionId, long cityId, MovementType type, int qty,
                             LocalDate date, String note, long userId) {
         Jdbc.update("""
@@ -158,8 +161,15 @@ public class EquipmentDao {
                         rs.getInt("qty")));
     }
 
+
+
+
+
     public List<CityOption> findCities() {
         return Jdbc.query("SELECT id, name FROM cities ORDER BY name",
                 rs -> new CityOption(rs.getLong("id"), rs.getString("name")));
     }
+
+
+
 }

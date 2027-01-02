@@ -3,6 +3,8 @@ package ba.evento.manager.controller;
 import ba.evento.manager.dao.EquipmentDao;
 import ba.evento.manager.model.EquipmentMovement;
 import ba.evento.manager.model.Promotion;
+import ba.evento.manager.service.Session;
+import ba.evento.manager.util.Formats;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
@@ -13,11 +15,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
-import java.time.format.DateTimeFormatter;
-
 public class EquipmentTabController {
-
-    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd.MM.yyyy.");
 
     @FXML
     private TableView<EquipmentMovement> table;
@@ -41,8 +39,7 @@ public class EquipmentTabController {
 
     @FXML
     private void initialize() {
-        dateColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(DATE.format(c.getValue().date())));
-        equipmentColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().equipmentName()));
+        dateColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(Formats.date(c.getValue().date())));        equipmentColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().equipmentName()));
         typeColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().type().label()));
         qtyColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().qty()));
         noteColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(
@@ -56,8 +53,9 @@ public class EquipmentTabController {
     public void show(Promotion promotion, boolean editable) {
         this.promotion = promotion;
         items.setAll(dao.findMovementsByPromotion(promotion.id()));
-        addButton.setVisible(editable);
-        addButton.setManaged(editable);
+        boolean canRecord = editable && Session.canRecordEquipment();
+        addButton.setVisible(canRecord);
+        addButton.setManaged(canRecord);
     }
 
 

@@ -6,17 +6,20 @@ import javafx.util.StringConverter;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 
 public final class DateInputs {
 
-    public static final String FORMAT_HINT = "dd.MM.yyyy.";
-    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+    public static final String FORMAT_HINT = "DD/MM/GGGG";
+
+    private static final DateTimeFormatter INPUT =
+            DateTimeFormatter.ofPattern("d/M/uuuu").withResolverStyle(ResolverStyle.STRICT);
 
     private DateInputs() {
     }
 
-    public static DatePicker create(LocalDate initialDate) {
-        DatePicker picker = new DatePicker(initialDate);
+    public static DatePicker create(LocalDate value) {
+        DatePicker picker = new DatePicker(value);
         setup(picker);
         return picker;
     }
@@ -26,37 +29,31 @@ public final class DateInputs {
         picker.setConverter(new StringConverter<>() {
             @Override
             public String toString(LocalDate date) {
-                return date == null ? "" : FORMATTER.format(date) + ".";
+                return Formats.date(date);
             }
 
             @Override
             public LocalDate fromString(String text) {
-                if (text == null || text.isBlank()) {
-                    return null;
-                }
-                String cleaned = text.trim();
-                if (cleaned.endsWith(".")) {
-                    cleaned = cleaned.substring(0, cleaned.length() - 1);
-                }
-                try {
-                    return LocalDate.parse(cleaned, FORMATTER);
-                } catch (DateTimeParseException e) {
-                    return null;
-                }
+                return parse(text);
             }
         });
     }
 
     public static LocalDate commit(DatePicker picker) {
-        String text = picker.getEditor().getText();
+        LocalDate typed = parse(picker.getEditor().getText());
+        picker.setValue(typed);
+        return typed;
+    }
+
+    static LocalDate parse(String text) {
         if (text == null || text.isBlank()) {
-            picker.setValue(null);
             return null;
         }
-        LocalDate parsed = picker.getConverter().fromString(text);
-        if (parsed != null) {
-            picker.setValue(parsed);
+        String normalized = text.strip().replaceAll("[.\\-]", "/").replaceAll("\\s+", "").replaceAll("/$", "");
+        try {
+            return LocalDate.parse(normalized, INPUT);
+        } catch (DateTimeParseException e) {
+            return null;
         }
-        return parsed;
     }
 }

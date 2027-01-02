@@ -118,6 +118,7 @@ public class MainController {
 
         navGroup.selectedToggleProperty().addListener((obs, old, now) -> {
             if (now == null) {
+                // klik na vec izabranu stavku ne smije ostaviti navigaciju bez izbora
                 old.setSelected(true);
             } else {
                 load(views.get(now));
@@ -134,6 +135,10 @@ public class MainController {
         avatarBox.getChildren().setAll(Avatars.of(user.photo(), user.fullName(), 38));
     }
 
+    @FXML
+    private void onAccount() {
+        show(Navigator.View.SETTINGS);
+    }
 
     void show(Navigator.View view) {
         Toggle toggle = views.entrySet().stream()
@@ -201,6 +206,7 @@ public class MainController {
         Main.showLogin();
     }
 
+    /** Prekidač: sunce lijevo, mjesec desno, a kružić stoji na temi koja je uključena. */
     private void buildThemeToggle() {
         themeThumb = new Circle(12);
         themeThumb.getStyleClass().add("theme-thumb");
@@ -253,5 +259,4 @@ public class MainController {
         name2.getStyleClass().add("brand-name-light");
         brandBox.getChildren().addAll(star, new VBox(-2, name1, name2));
     }
-
 }

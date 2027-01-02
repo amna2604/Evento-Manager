@@ -168,9 +168,26 @@
 }
 
 .user-card {
-    -fx-padding: 14 8 0 8;
+    -fx-padding: 8 0 0 0;
     -fx-border-color: #2b2145 transparent transparent transparent;
     -fx-border-width: 1 0 0 0;
+}
+
+.button.user-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-border-color: transparent;
+    -fx-border-radius: 10;
+    -fx-padding: 6 8 6 8;
+    -fx-cursor: hand;
+}
+
+.button.user-button:hover {
+    -fx-background-color: #221838;
+}
+
+.button.user-button:focus-visible {
+    -fx-border-color: -ev-accent;
 }
 
 .avatar {
@@ -674,6 +691,28 @@
     -fx-text-fill: -ev-accent;
     -fx-font-weight: bold;
     -fx-padding: 2 4 2 4;
+}
+
+/* ---------- moj račun ---------- */
+
+.account-name {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.account-role {
+    -fx-background-color: -ev-selection;
+    -fx-background-radius: 12;
+    -fx-text-fill: -ev-accent;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 4 12 4 12;
+}
+
+.account-details {
+    -fx-border-color: -ev-border transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 16 0 0 0;
 }
 
 /* ---------- polja za unos ---------- */

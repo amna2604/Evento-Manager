@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
@@ -37,13 +38,24 @@
                               maxWidth="Infinity" graphicTextGap="14"/>
             </VBox>
             <Region VBox.vgrow="ALWAYS"/>
-            <HBox styleClass="user-card" alignment="CENTER_LEFT" spacing="12">
-                <StackPane fx:id="avatarBox" minWidth="38" minHeight="38"/>
-                <VBox spacing="1">
-                    <Label fx:id="userName" styleClass="user-name"/>
-                    <Label fx:id="userRole" styleClass="user-role"/>
-                </VBox>
-            </HBox>
+            <!-- klik na vlastitu sliku ili ime otvara Postavke > Moj račun -->
+            <VBox styleClass="user-card">
+                <Button fx:id="accountButton" styleClass="user-button" maxWidth="Infinity" alignment="CENTER_LEFT"
+                        accessibleText="Moj račun" onAction="#onAccount">
+                    <graphic>
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <StackPane fx:id="avatarBox" minWidth="38" minHeight="38"/>
+                            <VBox spacing="1">
+                                <Label fx:id="userName" styleClass="user-name"/>
+                                <Label fx:id="userRole" styleClass="user-role"/>
+                            </VBox>
+                        </HBox>
+                    </graphic>
+                    <tooltip>
+                        <Tooltip text="Otvori moj račun"/>
+                    </tooltip>
+                </Button>
+            </VBox>
         </VBox>
     </left>
 

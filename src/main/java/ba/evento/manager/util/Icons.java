@@ -39,6 +39,8 @@ public final class Icons {
                     + "M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"),
             Map.entry("folder", "M3 6h6l2 3h10v11H3z"),
             Map.entry("trash", "M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13 M10 11v6 M14 11v6"),
+            Map.entry("edit", "M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19z M14 6.5l3.5 3.5"),
+            Map.entry("key", "M8 11.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z M11.2 12.8 20 4 M16 8l3 3"),
             Map.entry("back", "M19 12H5 M11 6l-6 6 6 6"),
             Map.entry("user", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"));
 

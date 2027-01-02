@@ -32,6 +32,16 @@ public final class Icons {
             Map.entry("arrow", "M5 12h14 M13 6l6 6-6 6"),
             Map.entry("chevron", "M9 6l6 6-6 6"),
             Map.entry("pin", "M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z M12 8.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"),
+            Map.entry("sun", "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2.5v2 M12 19.5v2 M2.5 12h2 M19.5 12h2 "
+                    + "M5.3 5.3l1.4 1.4 M17.3 17.3l1.4 1.4 M5.3 18.7l1.4-1.4 M17.3 6.7l1.4-1.4"),
+            Map.entry("moon", "M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"),
+            Map.entry("database", "M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0z M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6 "
+                    + "M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"),
+            Map.entry("folder", "M3 6h6l2 3h10v11H3z"),
+            Map.entry("trash", "M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13 M10 11v6 M14 11v6"),
+            Map.entry("edit", "M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19z M14 6.5l3.5 3.5"),
+            Map.entry("key", "M8 11.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z M11.2 12.8 20 4 M16 8l3 3"),
+            Map.entry("back", "M19 12H5 M11 6l-6 6 6 6"),
             Map.entry("user", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"));
 
     private Icons() {

@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
@@ -17,7 +18,6 @@
         <ToggleGroup fx:id="navGroup"/>
     </fx:define>
 
-    <!-- lijevo:logo, meni i kartica korisnika -->
     <left>
         <VBox styleClass="sidebar" prefWidth="236" minWidth="236" maxWidth="236">
             <HBox fx:id="brandBox" styleClass="brand" alignment="CENTER_LEFT" spacing="10"/>
@@ -32,27 +32,43 @@
                               maxWidth="Infinity" graphicTextGap="14"/>
                 <ToggleButton fx:id="navReports" text="Izvještaji" toggleGroup="$navGroup" styleClass="nav-button"
                               maxWidth="Infinity" graphicTextGap="14"/>
+                <ToggleButton fx:id="navDatabase" text="Baza podataka" toggleGroup="$navGroup" styleClass="nav-button"
+                              maxWidth="Infinity" graphicTextGap="14"/>
                 <ToggleButton fx:id="navSettings" text="Postavke" toggleGroup="$navGroup" styleClass="nav-button"
                               maxWidth="Infinity" graphicTextGap="14"/>
             </VBox>
             <Region VBox.vgrow="ALWAYS"/>
-            <HBox styleClass="user-card" alignment="CENTER_LEFT" spacing="12">
-                <Label fx:id="avatar" styleClass="avatar" alignment="CENTER" minWidth="38" minHeight="38"/>
-                <VBox spacing="1">
-                    <Label fx:id="userName" styleClass="user-name"/>
-                    <Label fx:id="userRole" styleClass="user-role"/>
-                </VBox>
-            </HBox>
+            <!-- klik na vlastitu sliku ili ime otvara Postavke > Moj račun -->
+            <VBox styleClass="user-card">
+                <Button fx:id="accountButton" styleClass="user-button" maxWidth="Infinity" alignment="CENTER_LEFT"
+                        accessibleText="Moj račun" onAction="#onAccount">
+                    <graphic>
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <StackPane fx:id="avatarBox" minWidth="38" minHeight="38"/>
+                            <VBox spacing="1">
+                                <Label fx:id="userName" styleClass="user-name"/>
+                                <Label fx:id="userRole" styleClass="user-role"/>
+                            </VBox>
+                        </HBox>
+                    </graphic>
+                    <tooltip>
+                        <Tooltip text="Otvori moj račun"/>
+                    </tooltip>
+                </Button>
+            </VBox>
         </VBox>
     </left>
 
-    <!-- desno:gornja traka i prostor u kojem se mijenjaju ekrani -->
     <center>
         <VBox>
             <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="10">
                 <Label fx:id="pageTitle" styleClass="page-title"/>
                 <Pane HBox.hgrow="ALWAYS"/>
-                <Button fx:id="themeButton" styleClass="theme-button" onAction="#onToggleTheme"/>
+                <StackPane>
+                    <Button fx:id="notificationButton" styleClass="icon-button" onAction="#onNotifications"/>
+                    <Label fx:id="badge" styleClass="badge" StackPane.alignment="TOP_RIGHT" mouseTransparent="true"/>
+                </StackPane>
+                <ToggleButton fx:id="themeToggle" styleClass="theme-toggle" onAction="#onToggleTheme"/>
                 <Button fx:id="logoutButton" text="Odjavi" styleClass="logout-button" onAction="#onLogout"
                         graphicTextGap="8"/>
             </HBox>

@@ -1,3 +1,4 @@
+/* Evento Manager - stilovi. Boje se definisu na .root pa tamna tema samo mijenja varijable. */
 
 .root {
     -ev-bg: #f4f1fa;
@@ -40,6 +41,10 @@
     -fx-base: #130e1f;
 }
 
+.root.dark .card, .root.dark .stat-card, .root.dark .panel {
+    -fx-effect: dropshadow(gaussian, rgba(124, 77, 255, 0.18), 18, 0.0, 0, 0);
+}
+
 .root.dark .button.primary {
     -fx-effect: dropshadow(gaussian, rgba(124, 77, 255, 0.55), 14, 0.1, 0, 0);
 }
@@ -52,6 +57,276 @@
     -fx-text-fill: -ev-muted;
 }
 
+/* ---------- raspored ---------- */
+
+.main-root {
+    -fx-background-color: -ev-bg;
+}
+
+.page {
+    -fx-padding: 22 26 22 26;
+    -fx-background-color: -ev-bg;
+}
+
+.page-scroll,
+.page-scroll > .viewport {
+    -fx-background-color: -ev-bg;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.tab-content {
+    -fx-padding: 16;
+    -fx-background-color: -ev-surface;
+}
+
+.topbar {
+    -fx-padding: 16 26 6 26;
+    -fx-background-color: -ev-bg;
+}
+
+.page-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ev-text;
+}
+
+.greeting {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+
+.detail-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- bocna navigacija ---------- */
+
+.sidebar {
+    -fx-background-color: -ev-sidebar;
+    -fx-padding: 22 14 18 14;
+}
+
+.brand {
+    -fx-padding: 6 8 28 8;
+}
+
+.brand-mark .icon,
+.logo-box .icon {
+    -fx-stroke: #a78bfa;
+    -fx-fill: #a78bfa;
+}
+
+.brand-name {
+    -fx-text-fill: white;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 1px;
+}
+
+.brand-name-light {
+    -fx-text-fill: #a78bfa;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.nav-list {
+    -fx-padding: 0;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-text-fill: #d6cdeb;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 11 14 11 14;
+    -fx-cursor: hand;
+}
+
+.nav-button .icon {
+    -fx-fill: transparent;
+    -fx-stroke: #b3a6d4;
+    -fx-stroke-width: 1.9;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.nav-button:hover {
+    -fx-background-color: -ev-sidebar-hover;
+}
+
+.nav-button:selected {
+    -fx-background-color: -ev-accent;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.nav-button:selected .icon {
+    -fx-stroke: white;
+}
+
+.user-card {
+    -fx-padding: 8 0 0 0;
+    -fx-border-color: #2b2145 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.button.user-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-border-color: transparent;
+    -fx-border-radius: 10;
+    -fx-padding: 6 8 6 8;
+    -fx-cursor: hand;
+}
+
+.button.user-button:hover {
+    -fx-background-color: #221838;
+}
+
+.button.user-button:focus-visible {
+    -fx-border-color: -ev-accent;
+}
+
+.avatar {
+    -fx-background-color: #5f2fd6;
+    -fx-background-radius: 20;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.user-name {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.user-role {
+    -fx-text-fill: #9a90b3;
+    -fx-font-size: 12px;
+}
+
+/* ---------- gornja traka ---------- */
+
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 20;
+    -fx-padding: 8;
+    -fx-cursor: hand;
+}
+
+.icon-button:hover {
+    -fx-background-color: -ev-surface;
+}
+
+.icon-button .icon,
+.logout-button .icon {
+    -fx-fill: transparent;
+    -fx-stroke: -ev-text;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.badge {
+    -fx-background-color: -ev-danger;
+    -fx-background-radius: 9;
+    -fx-text-fill: white;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 5 0 5;
+    -fx-min-width: 16;
+    -fx-alignment: CENTER;
+}
+
+.logout-button {
+    -fx-background-color: -ev-surface;
+    -fx-background-radius: 18;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 18;
+    -fx-text-fill: -ev-danger;
+    -fx-padding: 7 16 7 14;
+    -fx-cursor: hand;
+}
+
+.logout-button .icon {
+    -fx-stroke: -ev-danger;
+}
+
+/* prekidač teme: sunce / mjesec */
+
+.theme-toggle {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.theme-track {
+    -fx-background-color: -ev-surface;
+    -fx-background-radius: 15;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 15;
+}
+
+.theme-toggle:hover .theme-track,
+.theme-toggle:focused .theme-track {
+    -fx-border-color: -ev-accent;
+}
+
+.theme-thumb {
+    -fx-fill: -ev-accent;
+}
+
+.theme-track .icon {
+    -fx-stroke: -ev-muted;
+}
+
+.theme-toggle:selected .theme-moon .icon,
+.theme-toggle .theme-sun .icon {
+    -fx-stroke: white;
+}
+
+.theme-toggle:selected .theme-sun .icon {
+    -fx-stroke: -ev-muted;
+}
+
+/* meni zvonca */
+
+.notification-panel {
+    -fx-background-color: -ev-surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 14;
+    -fx-padding: 0 0 8 0;
+    -fx-effect: dropshadow(gaussian, rgba(20, 10, 50, 0.35), 24, 0.0, 0, 6);
+}
+
+.notification-header {
+    -fx-padding: 14 16 12 16;
+    -fx-border-color: transparent transparent -ev-border transparent;
+}
+
+.notification-list,
+.notification-list > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.notification-row {
+    -fx-padding: 11 16 11 16;
+    -fx-cursor: hand;
+}
+
+.notification-row:hover {
+    -fx-background-color: -ev-surface-alt;
+}
+
+.notification-empty {
+    -fx-padding: 26 16 22 16;
+}
+
 /* ---------- ikone ---------- */
 
 .icon {
@@ -62,58 +337,292 @@
     -fx-stroke-line-join: round;
 }
 
-.brand-mark .icon,
-.logo-box .icon {
+/* ---------- kartice ---------- */
+
+.card {
+    -fx-background-color: -ev-surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 14;
+    -fx-padding: 18;
+}
+
+.card-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.stat-card {
+    -fx-background-color: -ev-surface;
+    -fx-background-radius: 16;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 16;
+    -fx-padding: 18 20 18 20;
+    -fx-min-height: 96;
+}
+
+.stat-icon {
+    -fx-background-color: -ev-accent-soft;
+    -fx-background-radius: 12;
+}
+
+.stat-icon .icon {
+    -fx-stroke: -ev-accent;
+    -fx-stroke-width: 1.8;
+}
+
+.root.dark .stat-icon .icon {
     -fx-stroke: #a78bfa;
-    -fx-fill: #a78bfa;
 }
 
-/* ---------- prijava ---------- */
-
-.login-root {
-    -fx-background-color: -ev-surface;
+.stat-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ev-text;
 }
 
-.login-brand {
-    -fx-background-color: linear-gradient(to bottom right, #05030a, #1a0f3a);
-    -fx-padding: 56;
+.stat-label {
+    -fx-text-fill: -ev-muted;
+    -fx-font-size: 13px;
 }
 
-.logo-box {
-    -fx-background-color: #000000;
-    -fx-background-radius: 100;
-    -fx-border-color: #8b5cff;
-    -fx-border-width: 3;
-    -fx-border-radius: 100;
-    -fx-effect: dropshadow(gaussian, rgba(124, 77, 255, 0.9), 26, 0.25, 0, 0);
+/* ---------- pocetna: hero baner ---------- */
+
+.hero {
+    -fx-background-color: radial-gradient(center 90% 50%, radius 55%, #2a1066, #0a0614 75%);
+    -fx-background-radius: 16;
+    -fx-border-color: #2b2145;
+    -fx-border-radius: 16;
 }
 
-.brand-big {
+.hero-title {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
     -fx-text-fill: white;
-    -fx-font-size: 40px;
-    -fx-font-weight: bold;
 }
 
-.brand-big-light {
-    -fx-text-fill: #a78bfa;
-    -fx-font-size: 26px;
-    -fx-font-weight: bold;
-}
-
-.brand-tagline {
+.hero-subtitle {
+    -fx-font-size: 16px;
     -fx-text-fill: #b3a6d4;
-    -fx-font-size: 14px;
-    -fx-padding: 12 0 0 0;
 }
 
-.login-form {
-    -fx-background-color: -ev-surface;
-    -fx-padding: 40;
+.hero-period {
+    -fx-font-size: 12px;
+    -fx-text-fill: #8f84ad;
+    -fx-padding: 0 0 6 0;
 }
 
-.login-title {
-    -fx-font-size: 26px;
+.card-icon .icon {
+    -fx-stroke: -ev-accent;
+    -fx-stroke-width: 1.8;
+}
+
+.promo-thumb {
+    -fx-background-color: linear-gradient(to bottom right, #3b1d8f, #12091f);
+    -fx-background-radius: 10;
+}
+
+.promo-thumb .icon {
+    -fx-stroke: #c9b8ff;
+    -fx-stroke-width: 1.7;
+}
+
+.promo-meta {
+    -fx-text-fill: -ev-muted;
+}
+
+.promo-meta .label {
+    -fx-text-fill: -ev-muted;
+}
+
+.promo-meta .icon {
+    -fx-stroke: -ev-muted;
+    -fx-stroke-width: 1.8;
+}
+
+.chevron .icon {
+    -fx-stroke: -ev-muted;
+    -fx-stroke-width: 2;
+}
+
+.promo-banner {
+    -fx-background-color: linear-gradient(to right, #3b1d8f, #1a0f3a);
+    -fx-background-radius: 16;
+    -fx-border-color: #4c2cc0;
+    -fx-border-radius: 16;
+    -fx-padding: 18 22 18 22;
+}
+
+.promo-banner-text {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
     -fx-font-weight: bold;
+}
+
+.button.quick-action {
+    -fx-background-color: -ev-surface-alt;
+    -fx-background-radius: 10;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 10;
+    -fx-text-fill: -ev-text;
+    -fx-alignment: CENTER_LEFT;
+    -fx-font-size: 12.5px;
+    -fx-padding: 11 10 11 10;
+    -fx-cursor: hand;
+}
+
+.button.quick-action:hover {
+    -fx-background-color: -ev-accent-soft;
+}
+
+.button.quick-action .icon {
+    -fx-stroke: -ev-accent;
+    -fx-stroke-width: 1.8;
+}
+
+.root.dark .button.quick-action .icon {
+    -fx-stroke: #a78bfa;
+}
+
+.tagline-box {
+    -fx-padding: 0 8 18 8;
+}
+
+.tagline {
+    -fx-text-fill: #e9e3f7;
+    -fx-font-size: 18px;
+}
+
+.tagline-line {
+    -fx-translate-y: 8;
+    -fx-background-color: #7c4dff;
+    -fx-padding: 0;
+    -fx-min-height: 2;
+    -fx-max-height: 2;
+}
+
+.recent-row {
+    -fx-padding: 10 8 10 8;
+    -fx-border-color: transparent transparent -ev-border transparent;
+    -fx-cursor: hand;
+}
+
+.recent-row:hover {
+    -fx-background-color: -ev-surface-alt;
+    -fx-background-radius: 8;
+}
+
+.row-title {
+    -fx-font-weight: bold;
+}
+
+.status-icon .icon {
+    -fx-stroke-width: 1.8;
+}
+
+.status-zavrsena .icon {
+    -fx-stroke: -ev-success;
+}
+
+.status-u_toku .icon {
+    -fx-stroke: -ev-accent;
+}
+
+.status-planirana .icon {
+    -fx-stroke: #9aa8bb;
+}
+
+.status-otkazana .icon {
+    -fx-stroke: -ev-danger;
+}
+
+.photo-tile {
+    -fx-cursor: hand;
+}
+
+/* Baza podataka > Fotografije: folderi gradova i promocija */
+
+.button.folder-tile {
+    -fx-background-color: -ev-surface-alt;
+    -fx-background-radius: 12;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 14 16 14 16;
+}
+
+.button.folder-tile:hover,
+.button.folder-tile:focused {
+    -fx-border-color: -ev-accent;
+}
+
+.button.folder-tile .icon {
+    -fx-stroke: -ev-accent;
+    -fx-stroke-width: 1.4;
+}
+
+.comment-box {
+    -fx-background-color: #fdf0dc;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12 10 12;
+}
+
+.comment-box .label {
+    -fx-text-fill: #5a3d0a;
+}
+
+.total-label {
+    -fx-font-weight: bold;
+    -fx-padding: 4 0 0 0;
+}
+
+/* ---------- oznake statusa ---------- */
+
+.chip {
+    -fx-background-radius: 12;
+    -fx-padding: 2 10 2 10;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.chip-planirana,
+.chip-nacrt {
+    -fx-background-color: #e8edf4;
+}
+
+.chip-planirana .text,
+.chip-nacrt .text {
+    -fx-fill: #4b5b73;
+}
+
+.chip-u_toku,
+.chip-predan {
+    -fx-background-color: #ece4ff;
+}
+
+.chip-u_toku .text,
+.chip-predan .text {
+    -fx-fill: #5f2fd6;
+}
+
+.chip-zavrsena,
+.chip-odobren {
+    -fx-background-color: #d9f2e6;
+}
+
+.chip-zavrsena .text,
+.chip-odobren .text {
+    -fx-fill: #14764c;
+}
+
+.chip-otkazana,
+.chip-vracen {
+    -fx-background-color: #fbe1e1;
+}
+
+.chip-otkazana .text,
+.chip-vracen .text {
+    -fx-fill: #b02f2f;
 }
 
 /* ---------- dugmad ---------- */
@@ -153,6 +662,30 @@
     -fx-background-color: -ev-surface-alt;
 }
 
+.button.danger {
+    -fx-background-color: transparent;
+    -fx-border-color: -ev-danger;
+    -fx-border-radius: 8;
+    -fx-text-fill: -ev-danger;
+}
+
+.button.danger:hover {
+    -fx-background-color: #fbe1e1;
+}
+
+.button.row-delete {
+    -fx-background-color: transparent;
+    -fx-padding: 5;
+}
+
+.button.row-delete .icon {
+    -fx-stroke: -ev-danger;
+}
+
+.button.row-delete:hover {
+    -fx-background-color: -ev-selection;
+}
+
 .button.link-button {
     -fx-background-color: transparent;
     -fx-text-fill: -ev-accent;
@@ -160,17 +693,91 @@
     -fx-padding: 2 4 2 4;
 }
 
+/* ---------- moj račun ---------- */
+
+.account-name {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.account-role {
+    -fx-background-color: -ev-selection;
+    -fx-background-radius: 12;
+    -fx-text-fill: -ev-accent;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 4 12 4 12;
+}
+
+.account-details {
+    -fx-border-color: -ev-border transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 16 0 0 0;
+}
+
 /* ---------- polja za unos ---------- */
 
 .text-field,
-.password-field {
+.password-field,
+.text-area,
+.combo-box-base,
+.date-picker {
     -fx-background-color: -ev-surface;
     -fx-background-radius: 8;
     -fx-border-color: -ev-border;
     -fx-border-radius: 8;
     -fx-text-fill: -ev-text;
     -fx-prompt-text-fill: #9aa8bb;
+}
+
+.text-field,
+.password-field {
     -fx-padding: 8 10 8 10;
+}
+
+.text-field:focused,
+.password-field:focused,
+.text-area:focused,
+.combo-box-base:focused,
+.date-picker:focused {
+    -fx-border-color: -ev-accent;
+}
+
+.text-area .content {
+    -fx-background-color: -ev-surface;
+    -fx-background-radius: 8;
+}
+
+.combo-box-base .list-cell,
+.combo-box-base .text-field {
+    -fx-text-fill: -ev-text;
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+.combo-box-popup .list-view,
+.context-menu {
+    -fx-background-color: -ev-surface;
+    -fx-border-color: -ev-border;
+}
+
+.list-cell {
+    -fx-background-color: -ev-surface;
+    -fx-text-fill: -ev-text;
+}
+
+.list-cell:filled:hover,
+.list-cell:filled:selected {
+    -fx-background-color: -ev-selection;
+    -fx-text-fill: -ev-text;
+}
+
+.menu-item .label {
+    -fx-text-fill: -ev-text;
+}
+
+.menu-item:focused {
+    -fx-background-color: -ev-selection;
 }
 
 .form-label {
@@ -184,136 +791,305 @@
     -fx-font-weight: bold;
 }
 
-.check-box .text {
-    -fx-fill: -ev-text;
-}
-
-/* ==== glavni prozor ==================== */
-
-.main-root {
-    -fx-background-color: -ev-bg;
-}
-
-/* --- gornja traka --------------------------- */
-
-.topbar {
-    -fx-padding: 16 26 6 26;
-    -fx-background-color: -ev-bg;
-}
-
-.page-title {
-    -fx-font-size: 22px;
-    -fx-font-weight: bold;
-    -fx-text-fill: -ev-text;
-}
-
-.logout-button,
-.theme-button {
-    -fx-background-color: -ev-surface;
-    -fx-background-radius: 18;
-    -fx-border-color: -ev-border;
-    -fx-border-radius: 18;
-    -fx-padding: 7 16 7 14;
-    -fx-cursor: hand;
-}
-
-.logout-button {
-    -fx-text-fill: -ev-danger;
-}
-
-.theme-button {
-    -fx-text-fill: -ev-text;
-}
-
-.logout-button .icon {
-    -fx-fill: transparent;
-    -fx-stroke: -ev-danger;
-    -fx-stroke-width: 1.8;
-    -fx-stroke-line-cap: round;
-    -fx-stroke-line-join: round;
-}
-
-/* --- bocna navigacija --- */
-
-.sidebar {
-    -fx-background-color: -ev-sidebar;
-    -fx-padding: 22 14 18 14;
-}
-
-.brand {
-    -fx-padding: 6 8 28 8;
-}
-
-.brand-mark .icon {
-    -fx-stroke: #a78bfa;
-    -fx-fill: #a78bfa;
-}
-
-.brand-name {
-    -fx-text-fill: white;
+.dialog-title {
     -fx-font-size: 17px;
     -fx-font-weight: bold;
 }
 
-.brand-name-light {
-    -fx-text-fill: #a78bfa;
-    -fx-font-size: 13px;
+.radio-button .text,
+.check-box .text {
+    -fx-fill: -ev-text;
+}
+
+/* ---------- dijalozi ---------- */
+
+.dialog-pane {
+    -fx-background-color: -ev-surface;
+}
+
+.dialog-pane .button-bar .container {
+    -fx-background-color: -ev-surface;
+}
+
+.dialog-pane > .content {
+    -fx-padding: 18;
+}
+
+/* ---------- tabele ---------- */
+
+.table-view {
+    -fx-background-color: -ev-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 12;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -ev-surface-alt;
+    -fx-background-radius: 12 12 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: -ev-surface-alt;
+    -fx-size: 40;
+    -fx-border-color: transparent transparent -ev-border transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -ev-muted;
     -fx-font-weight: bold;
-}
-
-.nav-button {
-    -fx-background-color: transparent;
-    -fx-background-radius: 10;
-    -fx-text-fill: #d6cdeb;
-    -fx-font-size: 14px;
-    -fx-alignment: CENTER_LEFT;
-    -fx-padding: 11 14 11 14;
-    -fx-cursor: hand;
-}
-
-.nav-button .icon {
-    -fx-fill: transparent;
-    -fx-stroke: #b3a6d4;
-    -fx-stroke-width: 1.9;
-    -fx-stroke-line-cap: round;
-    -fx-stroke-line-join: round;
-}
-
-.nav-button:hover {
-    -fx-background-color: -ev-sidebar-hover;
-}
-
-.nav-button:selected {
-    -fx-background-color: -ev-accent;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-}
-
-.nav-button:selected .icon {
-    -fx-stroke: white;
-}
-
-/* --- kartica prijavljenog korisnika --- */
-
-.user-card {
-    -fx-padding: 14 8 0 8;
-    -fx-border-color: #2b2145 transparent transparent transparent;
-    -fx-border-width: 1 0 0 0;
-}
-
-.avatar {
-    -fx-background-color: #5f2fd6;
-    -fx-background-radius: 20;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-}
-
-.user-name {
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-}
-
-.user-role {
-    -fx-text-fill: #9a90b3;
     -fx-font-size: 12px;
+    -fx-alignment: CENTER-LEFT;
+}
+
+.table-row-cell {
+    -fx-background-color: -ev-surface;
+    -fx-cell-size: 40;
+    -fx-border-color: transparent transparent -ev-border transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -ev-surface;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: -ev-surface-alt;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -ev-selection;
+}
+
+.table-row-cell.totals-row {
+    -fx-background-color: -ev-accent-soft;
+}
+
+.table-row-cell.totals-row .table-cell {
+    -fx-font-weight: bold;
+}
+
+.table-cell {
+    -fx-text-fill: -ev-text;
+    -fx-padding: 0 10 0 10;
+    -fx-alignment: CENTER-LEFT;
+}
+
+.table-cell.numeric {
+    -fx-alignment: CENTER-RIGHT;
+}
+
+.table-view .column-header.numeric .label {
+    -fx-alignment: CENTER-RIGHT;
+}
+
+.table-view .column-header .label {
+    -fx-padding: 0 4 0 4;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: -ev-text;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: -ev-muted;
+}
+
+/* ---------- kartice (tabovi) ---------- */
+
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.tab-pane > .tab-header-area {
+    -fx-padding: 0;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 8 16 8 16;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: -ev-muted;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: -ev-surface;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: -ev-accent;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-background-color: -ev-surface;
+    -fx-background-radius: 0 12 12 12;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 0 12 12 12;
+}
+
+.inner-tabs > .tab-content-area {
+    -fx-border-color: -ev-border;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #c3cddb;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-padding: 0;
+}
+
+/* ---------- prijava ---------- */
+
+.login-root {
+    -fx-background-color:
+            linear-gradient(to bottom right, #07040f, #140b2e),
+            radial-gradient(center 12% 15%, radius 55%, rgba(124,77,255,0.45), transparent),
+            radial-gradient(center 90% 95%, radius 50%, rgba(214,70,200,0.28), transparent);
+    -fx-padding: 60 80 60 80;
+}
+
+.login-headline, .login-headline-accent {
+    -fx-font-size: 58px;
+    -fx-font-weight: bold;
+}
+
+.login-root .login-headline { -fx-text-fill: white; }
+.login-root .login-headline-accent { -fx-text-fill: #a78bfa; }
+
+.login-root .login-tagline {
+    -fx-text-fill: #c4b8e6;
+    -fx-font-size: 19px;
+}
+
+.login-root .login-feature {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-color: rgba(167,139,250,0.14);
+    -fx-border-color: rgba(167,139,250,0.45);
+    -fx-background-radius: 30;
+    -fx-border-radius: 30;
+    -fx-padding: 9 20 9 20;
+}
+
+.login-card {
+    -fx-background-color: rgba(22,15,40,0.92);
+    -fx-background-radius: 26;
+    -fx-border-color: rgba(167,139,250,0.35);
+    -fx-border-radius: 26;
+    -fx-padding: 52 48 52 48;
+    -fx-effect: dropshadow(gaussian, rgba(124,77,255,0.55), 60, 0.1, 0, 12);
+}
+
+.login-root .login-title {
+    -fx-text-fill: white;
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+}
+
+.login-root .login-subtitle { -fx-text-fill: #9a90b3; -fx-font-size: 15px; }
+.login-root .form-label { -fx-text-fill: #d9d0f5; -fx-font-size: 15px; -fx-font-weight: bold; }
+.login-root .form-error { -fx-font-size: 14px; }
+
+
+.login-root .text-field {
+    -fx-background-color: #0d0919;
+    -fx-background-radius: 12;
+    -fx-border-color: #35285a;
+    -fx-border-radius: 12;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #6f6788;
+    -fx-font-size: 17px;
+    -fx-pref-height: 52px;
+    -fx-padding: 0 16 0 16;
+}
+
+.login-root .text-field:focused { -fx-border-color: #9d7bff; }
+
+.login-root .button.primary {
+    -fx-background-color: linear-gradient(to right, #7c4dff, #b14ddb);
+    -fx-background-radius: 12;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-pref-height: 56px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(124,77,255,0.7), 22, 0.15, 0, 4);
+}
+
+.login-root .button.primary:hover {
+    -fx-background-color: linear-gradient(to right, #8f66ff, #c55fee);
+}
+
+.login-side {
+    -fx-background-color: linear-gradient(to right, #0c0620, #1c0d45 45%, #3a1670);
+    -fx-padding: 0 50 0 50;
+}
+
+/* ---------- grafikon ---------- */
+
+.root {
+    -ev-chart-2: #c2410c;
+}
+
+.root.dark {
+    -ev-chart-2: #d97706;
+}
+
+.chart-bar {
+    -fx-background-insets: 0;
+    -fx-background-radius: 4 4 0 0;
+}
+
+.default-color0.chart-bar {
+    -fx-background-color: -ev-accent;
+}
+
+.default-color1.chart-bar {
+    -fx-background-color: -ev-chart-2;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
+}
+
+.chart-legend-item {
+    -fx-text-fill: -ev-text;
+}
+
+.chart-horizontal-grid-lines {
+    -fx-stroke: -ev-border;
+    -fx-stroke-dash-array: null;
+}
+
+.chart-horizontal-zero-line,
+.chart-vertical-zero-line {
+    -fx-stroke: -ev-border;
+}
+
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.axis-label,
+.axis .tick-label {
+    -fx-text-fill: -ev-muted;
+    -fx-tick-label-fill: -ev-muted;
+}
+
+.table-view .numeric-column .table-cell,
+.table-view .numeric-column.table-cell {
+    -fx-alignment: CENTER-RIGHT;
 }

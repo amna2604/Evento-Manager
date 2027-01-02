@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- svaki tab je zaseban ekran sa svojim kontrolerom -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" styleClass="page">
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab text="Korisnici">
+            <fx:include source="UserTab.fxml"/>
+        </Tab>
+        <Tab text="Klijenti">
+            <fx:include source="ClientsTab.fxml"/>
+        </Tab>
+        <Tab text="Gradovi">
+            <fx:include source="CitiesTab.fxml"/>
+        </Tab>
+        <Tab text="Fotografije">
+            <fx:include source="PhotoArchiveTab.fxml"/>
+        </Tab>
+        <Tab text="Backup baze">
+            <fx:include source="BackupTab.fxml"/>
+        </Tab>
+    </TabPane>
+</VBox>

@@ -28,6 +28,7 @@ public final class Database {
     public static void initialize() {
         try (Connection con = getConnection()) {
             runScript(con, "/db/schema.sql", null);
+            migrate(con);
             if (countUsers(con) == 0) {
                 runScript(con, "/db/seed.sql", PasswordHasher.hash("evento123"));
             }
@@ -37,6 +38,27 @@ public final class Database {
     }
 
 
+
+    private static void migrate(Connection con) throws SQLException {
+        addColumnIfMissing(con, "users", "photo", "VARCHAR(255) NULL");
+        addColumnIfMissing(con, "promoters", "photo", "VARCHAR(255) NULL");
+        addColumnIfMissing(con, "equipment", "active", "TINYINT(1) NOT NULL DEFAULT 1");
+    }
+
+    private static void addColumnIfMissing(Connection con, String table, String column, String definition)
+            throws SQLException {
+        try (Statement st = con.createStatement()) {
+            try (ResultSet rs = st.executeQuery("SELECT COUNT(*) FROM information_schema.columns "
+                    + "WHERE table_schema = DATABASE() AND table_name = '" + table
+                    + "' AND column_name = '" + column + "'")) {
+                rs.next();
+                if (rs.getInt(1) > 0) {
+                    return;
+                }
+            }
+            st.execute("ALTER TABLE " + table + " ADD COLUMN " + column + " " + definition);
+        }
+    }
 
     private static int countUsers(Connection con) throws SQLException {
         try (Statement st = con.createStatement();

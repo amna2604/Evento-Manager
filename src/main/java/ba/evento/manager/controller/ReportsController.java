@@ -10,18 +10,17 @@ import ba.evento.manager.model.ReportType;
 import ba.evento.manager.model.SalesGrouping;
 import ba.evento.manager.service.ReportService;
 import ba.evento.manager.service.Session;
+import ba.evento.manager.util.DateInputs;
 import ba.evento.manager.util.Dialogs;
 import ba.evento.manager.util.ExcelExporter;
 import ba.evento.manager.util.Formats;
 import ba.evento.manager.util.PdfExporter;
 import ba.evento.manager.util.TabularReport;
 import javafx.beans.property.ReadOnlyStringWrapper;
-import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.CategoryAxis;
-import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -30,7 +29,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
+import javafx.scene.control.Tooltip;
 import javafx.stage.FileChooser;
+import javafx.util.Duration;
 
 import java.io.File;
 import java.io.IOException;
@@ -77,6 +78,8 @@ public class ReportsController {
     @FXML
     private BarChart<String, Number> chart;
     @FXML
+    private CategoryAxis categories;
+    @FXML
     private Button pdfButton;
     @FXML
     private Button excelButton;
@@ -85,6 +88,7 @@ public class ReportsController {
 
     private final ReportService reportService = new ReportService();
     private TabularReport current;
+    private int chartGroups;
 
     @FXML
     private void initialize() {
@@ -143,6 +147,9 @@ public class ReportsController {
                 }
             }
         });
+        DateInputs.setup(fromPicker);
+        DateInputs.setup(toPicker);
+        categories.widthProperty().addListener((obs, old, width) -> limitBarWidth());
         table.setPlaceholder(new Label("Nema podataka za izabrane uslove."));
 
         typeBox.valueProperty().addListener((obs, old, now2) -> updateFilterVisibility());
@@ -173,12 +180,13 @@ public class ReportsController {
             from = monthBox.getValue().atDay(1);
             to = monthBox.getValue().atEndOfMonth();
         } else {
-            from = fromPicker.getValue();
-            to = toPicker.getValue();
+            from = DateInputs.commit(fromPicker);
+            to = DateInputs.commit(toPicker);
         }
         if (from == null || to == null || to.isBefore(from)) {
             Dialogs.warning(table.getScene() == null ? null : table.getScene().getWindow(),
-                    "Izaberite ispravan period (datum \"od\" mora biti prije datuma \"do\").");
+                    "Unesite ispravan period u formatu " + DateInputs.FORMAT_HINT
+                            + " (datum \"od\" mora biti prije datuma \"do\").");
             return;
         }
         City city = cityBox.getValue();
@@ -212,27 +220,93 @@ public class ReportsController {
             }
             double width = columnWidth(report, i);
             column.setPrefWidth(width);
-            column.setMinWidth(width * 0.8);
+            // kratke kolone (klijent, grad, status) ostaju cijele, a u malom prozoru se sužavaju duge
+            column.setMinWidth(width <= 110 ? width : 100);
+            // datumi i brojevi imaju poznatu širinu; višak prostora dobijaju kolone s tekstom
+            if (isDateColumn(report, i) || report.numericColumns().contains(i)) {
+                column.setMinWidth(width);
+                column.setMaxWidth(width);
+            }
             table.getColumns().add(column);
         }
         table.getItems().setAll(report.rows());
         table.refresh();
 
-        boolean hasChart = report.chartColumn() >= 0 && !report.isEmpty();
-        show(chart, hasChart);
-        chart.getData().clear();
-        if (hasChart) {
-            XYChart.Series<String, Number> series = new XYChart.Series<>();
-            series.setName(report.headers().get(report.chartColumn()));
-            int last = report.hasTotalsRow() ? report.rows().size() - 1 : report.rows().size();
-            for (List<Object> row : report.rows().subList(0, last)) {
-                series.getData().add(new XYChart.Data<>(TabularReport.text(row.get(0)),
-                        (Number) row.get(report.chartColumn())));
-            }
-            chart.getData().add(series);
-        }
+        showChart(report);
         pdfButton.setDisable(report.isEmpty());
         excelButton.setDisable(report.isEmpty());
+    }
+
+    private void showChart(TabularReport report) {
+        boolean hasChart = !report.chartColumns().isEmpty() && !report.isEmpty();
+        show(chart, hasChart);
+        chart.getData().clear();
+        if (!hasChart) {
+            return;
+        }
+        List<List<Object>> rows = report.hasTotalsRow()
+                ? report.rows().subList(0, report.rows().size() - 1) : report.rows();
+        List<String> labels = axisLabels(rows);
+        chartGroups = labels.size();
+        for (int column : report.chartColumns()) {
+            XYChart.Series<String, Number> series = new XYChart.Series<>();
+            series.setName(report.headers().get(column));
+            for (int i = 0; i < rows.size(); i++) {
+                series.getData().add(new XYChart.Data<>(labels.get(i), (Number) rows.get(i).get(column)));
+            }
+            chart.getData().add(series);
+            // stubac postoji tek kad je serija dodana u grafikon
+            for (int i = 0; i < rows.size(); i++) {
+                Node bar = series.getData().get(i).getNode();
+                Tooltip tooltip = new Tooltip(TabularReport.text(rows.get(i).get(0)) + "\n"
+                        + series.getName() + ": " + rows.get(i).get(column) + " kom");
+                tooltip.setShowDelay(Duration.millis(150));
+                Tooltip.install(bar, tooltip);
+            }
+        }
+        limitBarWidth();
+    }
+
+    private static List<String> axisLabels(List<List<Object>> rows) {
+        List<String> labels = new ArrayList<>();
+        for (List<Object> row : rows) {
+            String full = TabularReport.text(row.get(0));
+            String label = wrap(full.length() > 36 ? full.substring(0, 35).strip() + "…" : full);
+            int copy = 2;
+            String unique = label;
+            while (labels.contains(unique)) {
+                unique = label + " (" + copy++ + ")";
+            }
+            labels.add(unique);
+        }
+        return labels;
+    }
+
+    private static String wrap(String text) {
+        StringBuilder result = new StringBuilder();
+        int lineLength = 0;
+        for (String word : text.split(" ")) {
+            if (lineLength > 0 && lineLength + 1 + word.length() > 12) {
+                result.append('\n');
+                lineLength = 0;
+            } else if (lineLength > 0) {
+                result.append(' ');
+                lineLength++;
+            }
+            result.append(word);
+            lineLength += word.length();
+        }
+        return result.toString();
+    }
+
+    private void limitBarWidth() {
+        if (chartGroups == 0 || categories.getWidth() <= 0) {
+            return;
+        }
+        double slot = categories.getWidth() / chartGroups;
+        int series = Math.max(1, chart.getData().size());
+        double bars = series * 24 + (series - 1) * chart.getBarGap();
+        chart.setCategoryGap(Math.max(slot * 0.25, slot - bars));
     }
 
     @FXML
@@ -272,6 +346,10 @@ public class ReportsController {
     }
 
 
+    private static boolean isDateColumn(TabularReport report, int index) {
+        return !report.isEmpty() && report.rows().get(0).get(index) instanceof LocalDate;
+    }
+
     private static double columnWidth(TabularReport report, int index) {
         int longest = report.headers().get(index).length();
         for (List<Object> row : report.rows()) {
@@ -279,7 +357,7 @@ public class ReportsController {
                 longest = Math.max(longest, TabularReport.text(row.get(index)).length());
             }
         }
-        return Math.max(64, Math.min(220, longest * 6.4 + 24));
+        return Math.max(64, Math.min(220, longest * 7.2 + 26));
     }
 
     private static String fileName(String title) {

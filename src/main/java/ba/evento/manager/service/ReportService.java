@@ -57,7 +57,7 @@ public class ReportService {
                 "Mjesečni izvještaj o promocijama",
                 subtitleForMonth(f),
                 List.of("Datum", "Promocija", "Klijent", "Grad", "Lokacija", "Koordinator", "Status", "Promotera"),
-                rows, Set.of(7), count > 0, notes, -1);
+                rows, Set.of(7), count > 0, notes, List.of());
     }
 
     private TabularReport salesAndFree(ReportFilter f) {
@@ -83,7 +83,7 @@ public class ReportService {
                 subtitleForPeriod(f, true) + " | Grupisano po: " + f.grouping(),
                 List.of(f.grouping().columnTitle(), "Poslano", "Prodano", "Gratis poslano",
                         "Gratis podijeljeno", "Preostalo"),
-                rows, Set.of(1, 2, 3, 4, 5), hasRows, List.of(), 2);
+                rows, Set.of(1, 2, 3, 4, 5), hasRows, List.of(), List.of(2, 4));
     }
 
     private TabularReport equipmentState() {
@@ -113,7 +113,7 @@ public class ReportService {
                 "Stanje promotivne opreme",
                 "Stanje na dan " + Formats.date(LocalDate.now()),
                 List.of("Oprema", "Kategorija", "Ukupno", "Na terenu", "U skladištu"),
-                rows, Set.of(2, 3, 4), hasRows, notes, -1);
+                rows, Set.of(2, 3, 4), hasRows, notes, List.of());
     }
 
     private TabularReport equipmentMovement(ReportFilter f) {
@@ -134,7 +134,7 @@ public class ReportService {
                 "Kretanje promotivne opreme",
                 subtitleForPeriod(f, false),
                 List.of("Datum", "Oprema", "Grad", "Promocija", "Tip", "Količina", "Napomena"),
-                rows, Set.of(5), false, notes, -1);
+                rows, Set.of(5), false, notes, List.of());
     }
 
     private TabularReport allowances(ReportFilter f) {
@@ -162,7 +162,7 @@ public class ReportService {
                 "Obračun dnevnica",
                 subtitleForMonth(f),
                 List.of("Datum", "Grad", "Lokacija", "Promotor", "Dnevnica (KM)"),
-                rows, Set.of(4), hasRows, notes, -1);
+                rows, Set.of(4), hasRows, notes, List.of());
     }
 
     private TabularReport byClient(ReportFilter f) {
@@ -184,10 +184,9 @@ public class ReportService {
                 "Realizovane promocije po klijentu",
                 subtitleForPeriod(f, true),
                 List.of("Klijent", "Promocija", "Datum", "Grad", "Prodano", "Gratis podijeljeno"),
-                rows, Set.of(4, 5), hasRows, List.of(), -1);
+                rows, Set.of(4, 5), hasRows, List.of(), List.of());
     }
 
-    /** Red s ukupnim vrijednostima: jedna celija nosi tekst, jedna vrijednost, ostale su prazne. */
     private static List<Object> totalsRow(int columns, int labelColumn, String label, int valueColumn, Object value) {
         List<Object> row = new ArrayList<>();
         for (int i = 0; i < columns; i++) {

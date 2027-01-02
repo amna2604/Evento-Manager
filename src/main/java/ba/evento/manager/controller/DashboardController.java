@@ -188,7 +188,7 @@ public class DashboardController {
         quickPane.getChildren().clear();
         if (Session.isManager()) {
             quickPane.getChildren().add(quickButton("Nova promocija", "plus", this::onNewPromotion));
-            quickPane.getChildren().add(quickButton("Dodaj korisnika", "user", () -> Navigator.go(Navigator.View.SETTINGS)));
+            quickPane.getChildren().add(quickButton("Dodaj korisnika", "user", () -> Navigator.go(Navigator.View.DATABASE)));
         } else {
             quickPane.getChildren().add(quickButton("Moje promocije", "calendar", () -> Navigator.go(Navigator.View.PROMOTIONS)));
             quickPane.getChildren().add(quickButton("Promoteri", "people", () -> Navigator.go(Navigator.View.PROMOTERS)));

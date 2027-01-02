@@ -31,7 +31,6 @@ public class StatsDao {
                 JOIN promotions p ON p.id = pp.promotion_id
                 WHERE p.status <> 'OTKAZANA' AND p.promo_date BETWEEN ? AND ?""" + city, args);
 
-        // realizacija plana: koliko je promocija iz mjeseca, ciji je datum vec prosao, zavrseno
         LocalDate upTo = to.isAfter(LocalDate.now()) ? LocalDate.now() : to;
         Object[] dueArgs = cityId == null ? new Object[]{from, upTo} : new Object[]{from, upTo, cityId};
         int due = Jdbc.count("""
@@ -137,9 +136,8 @@ public class StatsDao {
                 JOIN clients cl ON cl.id = p.client_id
                 JOIN cities ci ON ci.id = p.city_id
                 LEFT JOIN promotion_products pp ON pp.promotion_id = p.id
-                WHERE p.status = 'ZAVRSENA' AND p.promo_date BETWEEN ? AND ?""" + filters + """
-                 GROUP BY p.id, cl.name, p.title, p.promo_date, ci.name
-                 ORDER BY cl.name, p.promo_date""",
+                WHERE p.status = 'ZAVRSENA' AND p.promo_date BETWEEN ? AND ?""" + filters
+                        + " GROUP BY p.id, cl.name, p.title, p.promo_date, ci.name ORDER BY cl.name, p.promo_date",
                 rs -> List.<Object>of(
                         rs.getString("client_name"),
                         rs.getString("title"),

@@ -32,7 +32,7 @@ class ExportersTest {
         data.add(List.of("Ukupno", "", "", new BigDecimal(40 * rows)));
         return new TabularReport("Obračun dnevnica", "Zenica | Mart 2026",
                 List.of("Datum", "Promotor", "Grad", "Dnevnica (KM)"), data, Set.of(3), true,
-                List.of("Uključene su samo završene promocije."), -1);
+                List.of("Uključene su samo završene promocije."), List.of());
     }
 
     @Test
@@ -65,7 +65,6 @@ class ExportersTest {
 
         try (InputStream in = Files.newInputStream(file); Workbook wb = new XSSFWorkbook(in)) {
             Sheet sheet = wb.getSheetAt(0);
-            // red 0 naslov, 1 podnaslov, 2 prazan, 3 zaglavlje, 4.. podaci
             assertEquals("Datum", sheet.getRow(3).getCell(0).getStringCellValue());
             assertEquals(40.0, sheet.getRow(4).getCell(3).getNumericCellValue(), 0.001);
             assertEquals("Ukupno", sheet.getRow(7).getCell(0).getStringCellValue());

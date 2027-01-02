@@ -12,7 +12,7 @@ import java.util.Optional;
 public class UserDao {
 
     private static final String SELECT = """
-            SELECT u.id, u.username, u.password_hash, u.full_name, u.role, u.city_id, u.active, c.name AS city_name
+            SELECT u.id, u.username, u.password_hash, u.full_name, u.role, u.city_id, u.active, u.photo, c.name AS city_name
             FROM users u LEFT JOIN cities c ON c.id = u.city_id
             """;
 
@@ -25,7 +25,8 @@ public class UserDao {
                 Role.valueOf(rs.getString("role")),
                 Jdbc.nullableLong(rs, "city_id"),
                 rs.getString("city_name"),
-                rs.getBoolean("active"));
+                rs.getBoolean("active"),
+                rs.getString("photo"));
     }
 
     public int count() {
@@ -51,17 +52,36 @@ public class UserDao {
     }
 
     public long insert(String username, String passwordHash, String fullName, Role role, Long cityId) {
+        return insert(username, passwordHash, fullName, role, cityId, null);
+    }
+
+    public long insert(String username, String passwordHash, String fullName, Role role, Long cityId, String photo) {
         return Jdbc.insert("""
-                INSERT INTO users (username, password_hash, full_name, role, city_id)
-                VALUES (?, ?, ?, ?, ?)""", username, passwordHash, fullName, role, cityId);
+                INSERT INTO users (username, password_hash, full_name, role, city_id, photo)
+                VALUES (?, ?, ?, ?, ?, ?)""", username, passwordHash, fullName, role, cityId, photo);
     }
 
     public void update(long id, String fullName, Role role, Long cityId, boolean active) {
-        Jdbc.update("UPDATE users SET full_name = ?, role = ?, city_id = ?, active = ? WHERE id = ?",
-                fullName, role, cityId, active, id);
+        update(id, fullName, role, cityId, active, null);
+    }
+
+    public void update(long id, String fullName, Role role, Long cityId, boolean active, String photo) {
+        Jdbc.update("UPDATE users SET full_name = ?, role = ?, city_id = ?, active = ?, photo = ? WHERE id = ?",
+                fullName, role, cityId, active, photo, id);
     }
 
     public void updatePassword(long id, String passwordHash) {
         Jdbc.update("UPDATE users SET password_hash = ? WHERE id = ?", passwordHash, id);
+    }
+
+    public int countOpenPromotions(long coordinatorId) {
+        return Jdbc.count(
+                "SELECT COUNT(*) FROM promotions WHERE coordinator_id = ? AND status IN ('PLANIRANA', 'U_TOKU')",
+                coordinatorId);
+    }
+
+    public void delete(long id) {
+        Jdbc.update("UPDATE promotions SET coordinator_id = NULL WHERE coordinator_id = ?", id);
+        Jdbc.update("DELETE FROM users WHERE id = ?", id);
     }
 }

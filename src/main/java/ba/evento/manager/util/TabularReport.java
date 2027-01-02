@@ -18,10 +18,10 @@ public record TabularReport(
         Set<Integer> numericColumns,
         boolean hasTotalsRow,
         List<String> notes,
-        int chartColumn) {
+        List<Integer> chartColumns) {
 
-    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd.MM.yyyy.");
-    private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("dd.MM.yyyy. HH:mm");
+    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
     private static final String[] MONTHS = {"Januar", "Februar", "Mart", "April", "Maj", "Juni",
             "Juli", "August", "Septembar", "Oktobar", "Novembar", "Decembar"};
 

@@ -63,6 +63,17 @@ public final class Validators {
         return null;
     }
 
+    public static String productNameError(String value) {
+        String normalized = normalize(value);
+        if (normalized.isEmpty()) {
+            return "Unesite naziv proizvoda.";
+        }
+        if (normalized.length() < 2) {
+            return "Naziv proizvoda mora imati najmanje 2 znaka.";
+        }
+        return null;
+    }
+
     public static boolean isValidUsername(String username) {
         return username != null && USERNAME.matcher(username).matches();
     }

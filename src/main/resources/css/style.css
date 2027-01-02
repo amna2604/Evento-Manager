@@ -523,6 +523,27 @@
     -fx-cursor: hand;
 }
 
+/* Baza podataka > Fotografije: folderi gradova i promocija */
+
+.button.folder-tile {
+    -fx-background-color: -ev-surface-alt;
+    -fx-background-radius: 12;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 14 16 14 16;
+}
+
+.button.folder-tile:hover,
+.button.folder-tile:focused {
+    -fx-border-color: -ev-accent;
+}
+
+.button.folder-tile .icon {
+    -fx-stroke: -ev-accent;
+    -fx-stroke-width: 1.4;
+}
+
 .comment-box {
     -fx-background-color: #fdf0dc;
     -fx-background-radius: 8;
@@ -633,6 +654,19 @@
 
 .button.danger:hover {
     -fx-background-color: #fbe1e1;
+}
+
+.button.row-delete {
+    -fx-background-color: transparent;
+    -fx-padding: 5;
+}
+
+.button.row-delete .icon {
+    -fx-stroke: -ev-danger;
+}
+
+.button.row-delete:hover {
+    -fx-background-color: -ev-selection;
 }
 
 .button.link-button {
@@ -967,8 +1001,43 @@
 
 /* ---------- grafikon ---------- */
 
+.root {
+    -ev-chart-2: #c2410c;
+}
+
+.root.dark {
+    -ev-chart-2: #d97706;
+}
+
 .chart-bar {
-    -fx-bar-fill: -ev-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4 4 0 0;
+}
+
+.default-color0.chart-bar {
+    -fx-background-color: -ev-accent;
+}
+
+.default-color1.chart-bar {
+    -fx-background-color: -ev-chart-2;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
+}
+
+.chart-legend-item {
+    -fx-text-fill: -ev-text;
+}
+
+.chart-horizontal-grid-lines {
+    -fx-stroke: -ev-border;
+    -fx-stroke-dash-array: null;
+}
+
+.chart-horizontal-zero-line,
+.chart-vertical-zero-line {
+    -fx-stroke: -ev-border;
 }
 
 .chart-plot-background {

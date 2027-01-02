@@ -1,5 +1,8 @@
 package ba.evento.manager.dao;
 
+import ba.evento.manager.model.MovementType;
+import ba.evento.manager.model.Role;
+import ba.evento.manager.model.SalesGrouping;
 import ba.evento.manager.model.User;
 import ba.evento.manager.util.Database;
 import org.junit.jupiter.api.Assertions;
@@ -12,6 +15,7 @@ import ba.evento.manager.model.PromotionProduct;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -106,5 +110,69 @@ class DatabaseIntegrationTest {
 
         promotionDao.delete(promotionId);
         assertTrue(dao.findByPromotion(promotionId).isEmpty());
+    }
+
+    @Test
+    void userWithPhotoCanBeInsertedUpdatedAndDeleted() {
+        UserDao dao = new UserDao();
+        long cityId = new CityDao().findAll().get(0).id();
+        long id = dao.insert("test.brisanje", "hash", "Test Brisanje", Role.KOORDINATOR, cityId, "slika.jpg");
+        assertEquals("slika.jpg", dao.findById(id).orElseThrow().photo());
+
+        dao.update(id, "Test Izmjena", Role.KOORDINATOR, cityId, false, "nova.jpg");
+        assertEquals("nova.jpg", dao.findById(id).orElseThrow().photo());
+
+        // brisanje koordinatora ne briše promociju, samo ostaje bez koordinatora
+        PromotionDao promotions = new PromotionDao();
+        long managerId = dao.findByUsername("menadzer").orElseThrow().id();
+        long promotionId = promotions.insert(Promotion.create("Test koordinator", new ClientDao().findAll().get(0).id(),
+                cityId, null, LocalDate.now(), id, null, 1, BigDecimal.TEN), managerId);
+        assertEquals(1, dao.countOpenPromotions(id));
+        dao.delete(id);
+        assertTrue(dao.findById(id).isEmpty());
+        assertEquals(null, promotions.findById(promotionId).orElseThrow().coordinatorId());
+        promotions.delete(promotionId);
+    }
+
+    @Test
+    void returnedEquipmentLeavesHoldingsButStaysInHistory() {
+        EquipmentDao dao = new EquipmentDao();
+        long managerId = new UserDao().findByUsername("menadzer").orElseThrow().id();
+        long cityId = new CityDao().findAll().get(0).id();
+        String name = "Test oprema " + System.nanoTime();
+        dao.insert(name, null, 5);
+        long id = dao.findAll().stream().filter(e -> e.name().equals(name)).findFirst().orElseThrow().id();
+        dao.addMovement(id, null, cityId, MovementType.POSLANO, 3, LocalDate.now(), null, managerId);
+        assertEquals(1, dao.findFieldHoldings().stream().filter(h -> h.equipmentId() == id).count());
+
+        dao.addReturns(id, cityId, dao.findOpenLoans(id, cityId), LocalDate.now(), managerId);
+        assertEquals(0, dao.findFieldHoldings().stream().filter(h -> h.equipmentId() == id).count());
+        assertEquals(2, dao.findMovements(1000).stream().filter(m -> m.equipmentId() == id).count());
+
+        // obrisana oprema nestaje iz tabele, historija ostaje, a ponovni unos je vraća
+        dao.delete(id);
+        assertTrue(dao.findAll().stream().noneMatch(e -> e.id() == id));
+        assertEquals(2, dao.findMovements(1000).stream().filter(m -> m.equipmentId() == id).count());
+        dao.insert(name, "Stalci", 8);
+        assertEquals(8, dao.findAll().stream().filter(e -> e.id() == id).findFirst().orElseThrow().totalQty());
+        dao.delete(id);
+    }
+
+    @Test
+    void reportsByClientAndSalesRunForEveryFilter() {
+        StatsDao dao = new StatsDao();
+        LocalDate from = LocalDate.now().minusYears(1);
+        LocalDate to = LocalDate.now().plusYears(1);
+        long cityId = new CityDao().findAll().get(0).id();
+        long clientId = new ClientDao().findAll().get(0).id();
+        assertFalse(dao.completedByClient(from, to, null, null).isEmpty());
+        for (Long city : new Long[]{null, cityId}) {
+            for (Long client : new Long[]{null, clientId}) {
+                assertDoesNotThrow(() -> dao.completedByClient(from, to, city, client));
+                for (SalesGrouping grouping : SalesGrouping.values()) {
+                    assertDoesNotThrow(() -> dao.sales(from, to, city, client, grouping));
+                }
+            }
+        }
     }
 }

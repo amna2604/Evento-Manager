@@ -62,12 +62,13 @@
             <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
         </TableView>
         <Label fx:id="notesLabel" styleClass="muted" wrapText="true"/>
-        <BarChart fx:id="chart" prefHeight="230" minHeight="200" legendVisible="false" animated="false">
+        <BarChart fx:id="chart" prefHeight="320" minHeight="280" legendVisible="true" animated="false" barGap="2"
+                  verticalGridLinesVisible="false">
             <xAxis>
-                <CategoryAxis/>
+                <CategoryAxis fx:id="categories" animated="false"/>
             </xAxis>
             <yAxis>
-                <NumberAxis/>
+                <NumberAxis animated="false" label="Komada" minorTickVisible="false"/>
             </yAxis>
         </BarChart>
     </VBox>

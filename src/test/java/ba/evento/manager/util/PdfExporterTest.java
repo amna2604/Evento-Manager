@@ -28,7 +28,7 @@ class PdfExporterTest {
         data.add(List.of("Ukupno", "", "", 10 * rows));
         return new TabularReport("Prodaja i podijeljeni gratisi", "Zenica | Decembar 2026",
                 List.of("Datum", "Proizvod", "Grad", "Prodano"), data, Set.of(3), true,
-                List.of("Napomena ispod tabele."), -1);
+                List.of("Napomena ispod tabele."), List.of());
     }
 
     @Test
@@ -56,7 +56,7 @@ class PdfExporterTest {
 
     @Test
     void cellsAreFormattedForReading() {
-        assertEquals("05.12.2026.", TabularReport.text(LocalDate.of(2026, 12, 5)));
+        assertEquals("05/12/2026", TabularReport.text(LocalDate.of(2026, 12, 5)));
         assertEquals("1.250,50", TabularReport.text(new BigDecimal("1250.5")));
         assertEquals("", TabularReport.text(null));
         assertEquals("Decembar 2026", TabularReport.month(YearMonth.of(2026, 12)));

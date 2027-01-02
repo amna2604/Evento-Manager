@@ -20,13 +20,20 @@
         </HBox>
         <Label fx:id="metaLabel" styleClass="muted" wrapText="true"/>
         <Label fx:id="notesLabel" wrapText="true"/>
+        <HBox fx:id="actionsBox" alignment="CENTER_LEFT" spacing="8"/>
     </VBox>
     <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
         <Tab text="Prodaja i gratisi">
             <fx:include fx:id="sales" source="SalesTab.fxml"/>
         </Tab>
+        <Tab text="Promoteri">
+            <fx:include fx:id="promoters" source="PromotersTab.fxml"/>
+        </Tab>
         <Tab text="Oprema">
             <fx:include fx:id="equipment" source="EquipmentTab.fxml"/>
+        </Tab>
+        <Tab text="Fotografije">
+            <fx:include fx:id="photos" source="PhotosTab.fxml"/>
         </Tab>
         <Tab text="Završni izvještaj">
             <fx:include fx:id="report" source="ReportTab.fxml"/>

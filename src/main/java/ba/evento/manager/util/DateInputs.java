@@ -15,6 +15,12 @@ public final class DateInputs {
     private DateInputs() {
     }
 
+    public static DatePicker create(LocalDate initialDate) {
+        DatePicker picker = new DatePicker(initialDate);
+        setup(picker);
+        return picker;
+    }
+
     public static void setup(DatePicker picker) {
         picker.setPromptText(FORMAT_HINT);
         picker.setConverter(new StringConverter<>() {

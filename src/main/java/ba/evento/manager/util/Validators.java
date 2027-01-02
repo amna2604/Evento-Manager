@@ -21,7 +21,7 @@ public final class Validators {
         return value == null || value.isBlank();
     }
 
-    /** Uklanja visak razmaka i postavlja veliko pocetno slovp za svaku rijec (podrzava i '-' i '''). */
+    /** Uklanja visak razmaka i postavlja veliko pocetno slovo za svaku rijec (podrzava i '-' i '''). */
     public static String normalize(String value) {
         if (value == null) {
             return "";
@@ -59,6 +59,39 @@ public final class Validators {
         }
         if (!PERSON_NAME.matcher(normalized).matches()) {
             return "Ime i prezime može sadržavati samo slova.";
+        }
+        return null;
+    }
+
+    public static String clientNameError(String value) {
+        String normalized = normalize(value);
+        if (normalized.isEmpty()) {
+            return "Unesite naziv klijenta.";
+        }
+        if (normalized.length() < 2) {
+            return "Naziv klijenta mora imati najmanje 2 znaka.";
+        }
+        return null;
+    }
+
+    public static String cityNameError(String value) {
+        String normalized = normalize(value);
+        if (normalized.isEmpty()) {
+            return "Unesite naziv grada.";
+        }
+        if (normalized.length() < 2) {
+            return "Naziv grada mora imati najmanje 2 znaka.";
+        }
+        return null;
+    }
+
+    public static String equipmentNameError(String value) {
+        String normalized = normalize(value);
+        if (normalized.isEmpty()) {
+            return "Unesite naziv opreme.";
+        }
+        if (normalized.length() < 2) {
+            return "Naziv opreme mora imati najmanje 2 znaka.";
         }
         return null;
     }

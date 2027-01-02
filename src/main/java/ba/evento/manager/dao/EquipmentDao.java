@@ -59,7 +59,7 @@ public class EquipmentDao {
 
     public List<Equipment> findAll() {
         return Jdbc.query("SELECT e.id, e.name, e.category, e.total_qty, " + FIELD_QTY
-                        + " AS field_qty FROM equipment e ORDER BY e.name",
+                        + " AS field_qty FROM equipment e WHERE e.active = 1 ORDER BY e.name",
                 rs -> new Equipment(
                         rs.getLong("id"),
                         rs.getString("name"),
@@ -69,8 +69,13 @@ public class EquipmentDao {
     }
 
     public void insert(String name, String category, int totalQty) {
-        Jdbc.update("INSERT INTO equipment (name, category, total_qty) VALUES (?, ?, ?)",
-                name, category, totalQty);
+        int updated = Jdbc.update(
+                "UPDATE equipment SET category = ?, total_qty = ?, active = 1 WHERE name = ? AND active = 0",
+                category, totalQty, name);
+        if (updated == 0) {
+            Jdbc.update("INSERT INTO equipment (name, category, total_qty, active) VALUES (?, ?, ?, 1)",
+                    name, category, totalQty);
+        }
     }
 
     public void update(long id, String name, String category, int totalQty) {
@@ -79,7 +84,7 @@ public class EquipmentDao {
     }
 
     public void delete(long id) {
-        Jdbc.update("DELETE FROM equipment WHERE id = ?", id);
+        Jdbc.update("UPDATE equipment SET active = 0 WHERE id = ?", id);
     }
 
     public int totalQty(long equipmentId) {

@@ -656,6 +656,19 @@
     -fx-background-color: #fbe1e1;
 }
 
+.button.row-delete {
+    -fx-background-color: transparent;
+    -fx-padding: 5;
+}
+
+.button.row-delete .icon {
+    -fx-stroke: -ev-danger;
+}
+
+.button.row-delete:hover {
+    -fx-background-color: -ev-selection;
+}
+
 .button.link-button {
     -fx-background-color: transparent;
     -fx-text-fill: -ev-accent;
@@ -988,8 +1001,43 @@
 
 /* ---------- grafikon ---------- */
 
+.root {
+    -ev-chart-2: #c2410c;
+}
+
+.root.dark {
+    -ev-chart-2: #d97706;
+}
+
 .chart-bar {
-    -fx-bar-fill: -ev-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4 4 0 0;
+}
+
+.default-color0.chart-bar {
+    -fx-background-color: -ev-accent;
+}
+
+.default-color1.chart-bar {
+    -fx-background-color: -ev-chart-2;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
+}
+
+.chart-legend-item {
+    -fx-text-fill: -ev-text;
+}
+
+.chart-horizontal-grid-lines {
+    -fx-stroke: -ev-border;
+    -fx-stroke-dash-array: null;
+}
+
+.chart-horizontal-zero-line,
+.chart-vertical-zero-line {
+    -fx-stroke: -ev-border;
 }
 
 .chart-plot-background {

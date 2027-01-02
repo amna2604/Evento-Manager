@@ -45,6 +45,7 @@ public class UserDao {
         return Jdbc.query(SELECT + " ORDER BY u.full_name", UserDao::map);
     }
 
+    /** Aktivni koordinatori za dati grad (za dodjelu promociji). */
     public List<User> findCoordinators(long cityId) {
         return Jdbc.query(SELECT + " WHERE u.role = ? AND u.city_id = ? AND u.active = 1 ORDER BY u.full_name",
                 UserDao::map, Role.KOORDINATOR, cityId);

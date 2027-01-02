@@ -18,7 +18,7 @@ public record TabularReport(
         Set<Integer> numericColumns,
         boolean hasTotalsRow,
         List<String> notes,
-        int chartColumn) {
+        List<Integer> chartColumns) {
 
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");

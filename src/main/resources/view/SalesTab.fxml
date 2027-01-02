@@ -13,6 +13,8 @@
     <HBox fx:id="buttonBar" spacing="8" alignment="CENTER_LEFT">
         <Label fx:id="hintLabel" styleClass="muted" wrapText="true"/>
         <Pane HBox.hgrow="ALWAYS"/>
+        <Button fx:id="newProductButton" text="Novi proizvod" styleClass="secondary" onAction="#onNewProduct"/>
+        <Button fx:id="stockButton" text="Promijeni zalihu" styleClass="secondary" onAction="#onAdjustStock"/>
         <Button fx:id="removeButton" text="Ukloni proizvod" styleClass="secondary" onAction="#onRemove"/>
         <Button fx:id="addButton" text="Dodaj proizvod" styleClass="primary" onAction="#onAdd"/>
     </HBox>

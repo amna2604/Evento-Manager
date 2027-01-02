@@ -14,6 +14,8 @@ import java.util.List;
 
 public class EquipmentDao {
 
+
+
     public record CityOption(long id, String name) {
         @Override
         public String toString() {
@@ -21,7 +23,6 @@ public class EquipmentDao {
         }
     }
 
-    /** Količina opreme koja je na terenu zbog jedne promocije (promotionId je null ako nije vezana za promociju). */
     public record OpenLoan(Long promotionId, int qty) {
     }
 
@@ -70,13 +71,13 @@ public class EquipmentDao {
     }
 
     public void insert(String name, String category, int totalQty) {
-        int restored = Jdbc.update("UPDATE equipment SET name = ?, category = ?, total_qty = ?, active = 1 "
-                + "WHERE name = ? AND active = 0", name, category, totalQty, name);
-        if (restored > 0) {
-            return;
+        int updated = Jdbc.update(
+                "UPDATE equipment SET category = ?, total_qty = ?, active = 1 WHERE name = ? AND active = 0",
+                category, totalQty, name);
+        if (updated == 0) {
+            Jdbc.update("INSERT INTO equipment (name, category, total_qty, active) VALUES (?, ?, ?, 1)",
+                    name, category, totalQty);
         }
-        Jdbc.update("INSERT INTO equipment (name, category, total_qty) VALUES (?, ?, ?)",
-                name, category, totalQty);
     }
 
     public void update(long id, String name, String category, int totalQty) {
@@ -85,12 +86,7 @@ public class EquipmentDao {
     }
 
     public void delete(long id) {
-        int movements = Jdbc.count("SELECT COUNT(*) FROM equipment_movements WHERE equipment_id = ?", id);
-        if (movements == 0) {
-            Jdbc.update("DELETE FROM equipment WHERE id = ?", id);
-        } else {
-            Jdbc.update("UPDATE equipment SET active = 0 WHERE id = ?", id);
-        }
+        Jdbc.update("UPDATE equipment SET active = 0 WHERE id = ?", id);
     }
 
     public int totalQty(long equipmentId) {
@@ -109,6 +105,7 @@ public class EquipmentDao {
                 FROM equipment_movements WHERE equipment_id = ? AND city_id = ?""", equipmentId, cityId);
     }
 
+
     public void addMovement(long equipmentId, Long promotionId, long cityId, MovementType type, int qty,
                             LocalDate date, String note, long userId) {
         Jdbc.update("""
@@ -118,26 +115,22 @@ public class EquipmentDao {
                 equipmentId, promotionId, cityId, type.name(), qty, Date.valueOf(date), note, userId);
     }
 
-    public void addReturns(long equipmentId, long cityId, List<OpenLoan> loans, LocalDate date, long userId) {
-        Jdbc.inTransaction(con -> {
-            for (OpenLoan loan : loans) {
-                Jdbc.update(con, """
-                        INSERT INTO equipment_movements
-                            (equipment_id, promotion_id, city_id, movement_type, qty, moved_on, user_id)
-                        VALUES (?, ?, ?, ?, ?, ?, ?)""",
-                        equipmentId, loan.promotionId(), cityId, MovementType.VRACENO, loan.qty(), date, userId);
-            }
-        });
-    }
-
     public List<OpenLoan> findOpenLoans(long equipmentId, long cityId) {
         return Jdbc.query("""
-                SELECT promotion_id, SUM(CASE WHEN movement_type = 'POSLANO' THEN qty ELSE -qty END) AS open_qty
-                FROM equipment_movements WHERE equipment_id = ? AND city_id = ?
-                GROUP BY promotion_id HAVING open_qty > 0
-                ORDER BY MIN(moved_on)""",
-                rs -> new OpenLoan(Jdbc.nullableLong(rs, "promotion_id"), rs.getInt("open_qty")),
+                SELECT promotion_id,
+                       SUM(CASE WHEN movement_type = 'POSLANO' THEN qty ELSE -qty END) AS qty
+                FROM equipment_movements
+                WHERE equipment_id = ? AND city_id = ?
+                GROUP BY promotion_id
+                HAVING SUM(CASE WHEN movement_type = 'POSLANO' THEN qty ELSE -qty END) > 0""",
+                rs -> new OpenLoan(Jdbc.nullableLong(rs, "promotion_id"), rs.getInt("qty")),
                 equipmentId, cityId);
+    }
+
+    public void addReturns(long equipmentId, long cityId, List<OpenLoan> loans, LocalDate date, long userId) {
+        for (OpenLoan loan : loans) {
+            addMovement(equipmentId, loan.promotionId(), cityId, MovementType.VRACENO, loan.qty(), date, null, userId);
+        }
     }
 
     public List<EquipmentMovement> findMovements(int limit) {
@@ -168,9 +161,15 @@ public class EquipmentDao {
                         rs.getInt("qty")));
     }
 
+
+
+
+
     public List<CityOption> findCities() {
         return Jdbc.query("SELECT id, name FROM cities ORDER BY name",
                 rs -> new CityOption(rs.getLong("id"), rs.getString("name")));
     }
+
+
 
 }

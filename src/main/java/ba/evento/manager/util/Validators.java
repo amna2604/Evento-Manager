@@ -1,10 +1,12 @@
 package ba.evento.manager.util;
 
 import java.math.BigDecimal;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.regex.Pattern;
 
+/** Provjere unosa iz formi. Metode koje vracaju String vracaju poruku o gresci ili null. */
 public final class Validators {
 
     private static final Pattern USERNAME = Pattern.compile("[a-z0-9._]{3,30}");
@@ -21,6 +23,16 @@ public final class Validators {
     public static String normalize(String text) {
         return text == null ? "" : text.strip().replaceAll("\\s+", " ");
     }
+
+    /** Uklanja visak razmaka i postavlja veliko pocetno slovp za svaku rijec (podrzava i '-' i '''). */
+    public static String normalize(String value) {
+        if (value == null) {
+            return "";
+        }
+        String trimmed = value.trim().replaceAll("\\s+", " ");
+        if (trimmed.isEmpty()) {
+            return "";
+        }
 
     public static String personNameError(String text) {
         String name = normalize(text);
@@ -71,6 +83,17 @@ public final class Validators {
 
     public static boolean isBlank(String value) {
         return value == null || value.isBlank();
+    }
+
+    public static String productNameError(String value) {
+        String normalized = normalize(value);
+        if (normalized.isEmpty()) {
+            return "Unesite naziv proizvoda.";
+        }
+        if (normalized.length() < 2) {
+            return "Naziv proizvoda mora imati najmanje 2 znaka.";
+        }
+        return null;
     }
 
     public static boolean isValidUsername(String username) {

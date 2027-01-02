@@ -237,6 +237,79 @@
     -fx-stroke: -ev-danger;
 }
 
+/* prekidač teme: sunce / mjesec */
+
+.theme-toggle {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.theme-track {
+    -fx-background-color: -ev-surface;
+    -fx-background-radius: 15;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 15;
+}
+
+.theme-toggle:hover .theme-track,
+.theme-toggle:focused .theme-track {
+    -fx-border-color: -ev-accent;
+}
+
+.theme-thumb {
+    -fx-fill: -ev-accent;
+}
+
+.theme-track .icon {
+    -fx-stroke: -ev-muted;
+}
+
+.theme-toggle:selected .theme-moon .icon,
+.theme-toggle .theme-sun .icon {
+    -fx-stroke: white;
+}
+
+.theme-toggle:selected .theme-sun .icon {
+    -fx-stroke: -ev-muted;
+}
+
+/* meni zvonca */
+
+.notification-panel {
+    -fx-background-color: -ev-surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 14;
+    -fx-padding: 0 0 8 0;
+    -fx-effect: dropshadow(gaussian, rgba(20, 10, 50, 0.35), 24, 0.0, 0, 6);
+}
+
+.notification-header {
+    -fx-padding: 14 16 12 16;
+    -fx-border-color: transparent transparent -ev-border transparent;
+}
+
+.notification-list,
+.notification-list > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.notification-row {
+    -fx-padding: 11 16 11 16;
+    -fx-cursor: hand;
+}
+
+.notification-row:hover {
+    -fx-background-color: -ev-surface-alt;
+}
+
+.notification-empty {
+    -fx-padding: 26 16 22 16;
+}
+
 /* ---------- ikone ---------- */
 
 .icon {
@@ -448,6 +521,27 @@
 
 .photo-tile {
     -fx-cursor: hand;
+}
+
+/* Baza podataka > Fotografije: folderi gradova i promocija */
+
+.button.folder-tile {
+    -fx-background-color: -ev-surface-alt;
+    -fx-background-radius: 12;
+    -fx-border-color: -ev-border;
+    -fx-border-radius: 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 14 16 14 16;
+}
+
+.button.folder-tile:hover,
+.button.folder-tile:focused {
+    -fx-border-color: -ev-accent;
+}
+
+.button.folder-tile .icon {
+    -fx-stroke: -ev-accent;
+    -fx-stroke-width: 1.4;
 }
 
 .comment-box {
@@ -807,49 +901,89 @@
 /* ---------- prijava ---------- */
 
 .login-root {
-    -fx-background-color: -ev-surface;
+    -fx-background-color:
+            linear-gradient(to bottom right, #07040f, #140b2e),
+            radial-gradient(center 12% 15%, radius 55%, rgba(124,77,255,0.45), transparent),
+            radial-gradient(center 90% 95%, radius 50%, rgba(214,70,200,0.28), transparent);
+    -fx-padding: 60 80 60 80;
 }
 
-.login-brand {
-    -fx-background-color: linear-gradient(to bottom right, #05030a, #1a0f3a);
-    -fx-padding: 56;
+.login-headline, .login-headline-accent {
+    -fx-font-size: 58px;
+    -fx-font-weight: bold;
 }
 
-.logo-box {
-    -fx-background-color: #000000;
-    -fx-background-radius: 100;
-    -fx-border-color: #8b5cff;
-    -fx-border-width: 3;
-    -fx-border-radius: 100;
-    -fx-effect: dropshadow(gaussian, rgba(124, 77, 255, 0.9), 26, 0.25, 0, 0);
+.login-root .login-headline { -fx-text-fill: white; }
+.login-root .login-headline-accent { -fx-text-fill: #a78bfa; }
+
+.login-root .login-tagline {
+    -fx-text-fill: #c4b8e6;
+    -fx-font-size: 19px;
 }
 
-.brand-big {
+.login-root .login-feature {
     -fx-text-fill: white;
-    -fx-font-size: 40px;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-color: rgba(167,139,250,0.14);
+    -fx-border-color: rgba(167,139,250,0.45);
+    -fx-background-radius: 30;
+    -fx-border-radius: 30;
+    -fx-padding: 9 20 9 20;
+}
+
+.login-card {
+    -fx-background-color: rgba(22,15,40,0.92);
+    -fx-background-radius: 26;
+    -fx-border-color: rgba(167,139,250,0.35);
+    -fx-border-radius: 26;
+    -fx-padding: 52 48 52 48;
+    -fx-effect: dropshadow(gaussian, rgba(124,77,255,0.55), 60, 0.1, 0, 12);
+}
+
+.login-root .login-title {
+    -fx-text-fill: white;
+    -fx-font-size: 38px;
     -fx-font-weight: bold;
 }
 
-.brand-big-light {
-    -fx-text-fill: #a78bfa;
-    -fx-font-size: 26px;
+.login-root .login-subtitle { -fx-text-fill: #9a90b3; -fx-font-size: 15px; }
+.login-root .form-label { -fx-text-fill: #d9d0f5; -fx-font-size: 15px; -fx-font-weight: bold; }
+.login-root .form-error { -fx-font-size: 14px; }
+
+
+.login-root .text-field {
+    -fx-background-color: #0d0919;
+    -fx-background-radius: 12;
+    -fx-border-color: #35285a;
+    -fx-border-radius: 12;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #6f6788;
+    -fx-font-size: 17px;
+    -fx-pref-height: 52px;
+    -fx-padding: 0 16 0 16;
+}
+
+.login-root .text-field:focused { -fx-border-color: #9d7bff; }
+
+.login-root .button.primary {
+    -fx-background-color: linear-gradient(to right, #7c4dff, #b14ddb);
+    -fx-background-radius: 12;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
     -fx-font-weight: bold;
+    -fx-pref-height: 56px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(124,77,255,0.7), 22, 0.15, 0, 4);
 }
 
-.brand-tagline {
-    -fx-text-fill: #b3a6d4;
-    -fx-font-size: 14px;
-    -fx-padding: 12 0 0 0;
+.login-root .button.primary:hover {
+    -fx-background-color: linear-gradient(to right, #8f66ff, #c55fee);
 }
 
-.login-form {
-    -fx-background-color: -ev-surface;
-    -fx-padding: 40;
-}
-
-.login-title {
-    -fx-font-size: 26px;
-    -fx-font-weight: bold;
+.login-side {
+    -fx-background-color: linear-gradient(to right, #0c0620, #1c0d45 45%, #3a1670);
+    -fx-padding: 0 50 0 50;
 }
 
 /* ---------- grafikon ---------- */
@@ -871,18 +1005,4 @@
 .table-view .numeric-column .table-cell,
 .table-view .numeric-column.table-cell {
     -fx-alignment: CENTER-RIGHT;
-}
-
-
-.button.row-delete {
-    -fx-background-color: transparent;
-    -fx-padding: 5;
-}
-
-.button.row-delete .icon {
-    -fx-stroke: -ev-danger;
-}
-
-.button.row-delete:hover {
-    -fx-background-color: -ev-selection;
 }

@@ -28,10 +28,6 @@ public final class Session {
         return user().isManager();
     }
 
-    public static boolean canEditFreeItems() {
-        return isManager();
-    }
-
     public static Long cityScope() {
         return isManager() ? null : user().cityId();
     }
@@ -51,3 +47,4 @@ public final class Session {
         return isManager() || (user().cityId() != null && user().cityId() == promotion.cityId());
     }
 }
+

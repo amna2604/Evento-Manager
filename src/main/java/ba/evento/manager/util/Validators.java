@@ -1,19 +1,21 @@
 package ba.evento.manager.util;
 
 import java.math.BigDecimal;
-import java.util.Locale;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.regex.Pattern;
 
-/** Provjere unosa iz formi. Metode koje vracaju String vracaju poruku o gresci ili null. */
 public final class Validators {
 
     private static final Pattern USERNAME = Pattern.compile("[a-z0-9._]{3,30}");
-    private static final Pattern PHONE = Pattern.compile("^\\+?[0-9][0-9 /\\-]{5,19}$");
+    private static final Pattern PHONE = Pattern.compile("[0-9+ /\\-]{6,20}");
+
+    // ime i prezime: najmanje dvije riječi, svaka počinje velikim slovom (dozvoljeni crtica i apostrof)
     private static final Pattern PERSON_NAME = Pattern.compile(
-            "\\p{Lu}\\p{L}*(?:[-'’]\\p{L}+)*(?: \\p{Lu}\\p{L}*(?:[-'’]\\p{L}+)*)+");
+            "\\p{Lu}\\p{L}+(?:[-'’]\\p{L}+)*(?: \\p{Lu}\\p{L}+(?:[-'’]\\p{L}+)*)+");
+    // grad: samo slova, razmak i crtica; prvo slovo je veliko
     private static final Pattern CITY_NAME = Pattern.compile("\\p{Lu}\\p{L}+(?:[ -]\\p{L}+)*");
+    // klijent, proizvod, oprema: počinje slovom ili brojem, a dalje može imati i uobičajene znakove
     private static final Pattern ITEM_NAME = Pattern.compile("[\\p{L}\\p{N}][\\p{L}\\p{N} .,&'’\"()+/%:!–-]*");
     private static final Pattern GROUPED_NUMBER = Pattern.compile("\\+?\\d{1,3}(\\.\\d{3})+");
 
@@ -23,16 +25,6 @@ public final class Validators {
     public static String normalize(String text) {
         return text == null ? "" : text.strip().replaceAll("\\s+", " ");
     }
-
-    /** Uklanja visak razmaka i postavlja veliko pocetno slovp za svaku rijec (podrzava i '-' i '''). */
-    public static String normalize(String value) {
-        if (value == null) {
-            return "";
-        }
-        String trimmed = value.trim().replaceAll("\\s+", " ");
-        if (trimmed.isEmpty()) {
-            return "";
-        }
 
     public static String personNameError(String text) {
         String name = normalize(text);
@@ -85,32 +77,12 @@ public final class Validators {
         return value == null || value.isBlank();
     }
 
-    public static String productNameError(String value) {
-        String normalized = normalize(value);
-        if (normalized.isEmpty()) {
-            return "Unesite naziv proizvoda.";
-        }
-        if (normalized.length() < 2) {
-            return "Naziv proizvoda mora imati najmanje 2 znaka.";
-        }
-        return null;
-    }
-
     public static boolean isValidUsername(String username) {
         return username != null && USERNAME.matcher(username).matches();
     }
 
     public static boolean isValidPhone(String phone) {
-        if (isBlank(phone)) {
-            return true;
-        }
-        String trimmed = phone.trim();
-        if (!PHONE.matcher(trimmed).matches()) {
-            return false;
-        }
-        // Provjera da stvarno ima izmedju 6 i 15 cifara (ne racunajuci razmake, +, -, /)
-        String digitsOnly = trimmed.replaceAll("\\D", "");
-        return digitsOnly.length() >= 6 && digitsOnly.length() <= 15;
+        return isBlank(phone) || PHONE.matcher(phone.trim()).matches();
     }
 
     public static String passwordError(String password) {

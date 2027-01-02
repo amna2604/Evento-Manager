@@ -8,6 +8,7 @@ public final class Navigator {
         PROMOTERS("PromotersView", "Promoteri"),
         STOCK("StockView", "Zalihe i oprema"),
         REPORTS("ReportsView", "Izvještaji"),
+        DATABASE("DatabaseView", "Baza podataka"),
         SETTINGS("SettingsView", "Postavke");
 
         private final String fxml;
@@ -38,6 +39,10 @@ public final class Navigator {
 
     public static void go(View view) {
         main.show(view);
+    }
+
+    static void refreshUser() {
+        main.showUser();
     }
 
     public static void openPromotion(long promotionId) {

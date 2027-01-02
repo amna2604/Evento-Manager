@@ -7,6 +7,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
+import java.util.HashMap;
+import java.util.Map;
 
 public class PhotoDao {
 
@@ -46,6 +48,14 @@ public class PhotoDao {
         return Jdbc.query(SELECT + " WHERE p.city_id = ? ORDER BY ph.uploaded_at DESC, ph.id DESC LIMIT ?",
                 PhotoDao::map, cityId, limit);
     }
+
+    public Map<Long, Integer> countByPromotion() {
+        Map<Long, Integer> counts = new HashMap<>();
+        Jdbc.query("SELECT promotion_id, COUNT(*) AS n FROM photos GROUP BY promotion_id",
+                rs -> counts.put(rs.getLong("promotion_id"), rs.getInt("n")));
+        return counts;
+    }
+
 
     public Optional<Photo> findById(long id) {
         return Jdbc.queryOne(SELECT + " WHERE ph.id = ?", PhotoDao::map, id);

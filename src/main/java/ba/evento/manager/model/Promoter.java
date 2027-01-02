@@ -10,7 +10,8 @@ public record Promoter(
         String cityName,
         boolean active,
         int promotionsThisMonth,
-        BigDecimal allowanceThisMonth) {
+        BigDecimal allowanceThisMonth,
+        String photo) {
 
     @Override
     public String toString() {

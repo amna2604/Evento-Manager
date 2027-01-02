@@ -11,7 +11,7 @@ import java.util.List;
 public class PromoterDao {
 
     private static final String SELECT = """
-            SELECT pr.id, pr.full_name, pr.phone, pr.city_id, pr.active, c.name AS city_name,
+            SELECT pr.id, pr.full_name, pr.phone, pr.city_id, pr.active, pr.photo, c.name AS city_name,
                    (SELECT COUNT(*) FROM promotion_promoters pp
                       JOIN promotions p ON p.id = pp.promotion_id
                      WHERE pp.promoter_id = pr.id AND p.status <> 'OTKAZANA'
@@ -32,10 +32,10 @@ public class PromoterDao {
                 rs.getString("city_name"),
                 rs.getBoolean("active"),
                 rs.getInt("promo_count"),
-                rs.getBigDecimal("allowance_sum"));
+                rs.getBigDecimal("allowance_sum"),
+                rs.getString("photo"));
     }
 
-    /** Svi promoteri (ili samo iz jednog grada) sa brojem promocija i dnevnicama u datom periodu. */
     public List<Promoter> findAll(Long cityId, LocalDate from, LocalDate to) {
         if (cityId == null) {
             return Jdbc.query(SELECT + " ORDER BY pr.full_name", PromoterDao::map, from, to, from, to);
@@ -50,13 +50,13 @@ public class PromoterDao {
                 today, today, today, today);
     }
 
-    public long insert(String fullName, String phone, long cityId) {
-        return Jdbc.insert("INSERT INTO promoters (full_name, phone, city_id) VALUES (?, ?, ?)",
-                fullName, phone, cityId);
+    public long insert(String fullName, String phone, long cityId, String photo) {
+        return Jdbc.insert("INSERT INTO promoters (full_name, phone, city_id, photo) VALUES (?, ?, ?, ?)",
+                fullName, phone, cityId, photo);
     }
 
-    public void update(long id, String fullName, String phone, long cityId, boolean active) {
-        Jdbc.update("UPDATE promoters SET full_name = ?, phone = ?, city_id = ?, active = ? WHERE id = ?",
-                fullName, phone, cityId, active, id);
+    public void update(long id, String fullName, String phone, long cityId, boolean active, String photo) {
+        Jdbc.update("UPDATE promoters SET full_name = ?, phone = ?, city_id = ?, active = ?, photo = ? WHERE id = ?",
+                fullName, phone, cityId, active, photo, id);
     }
 }

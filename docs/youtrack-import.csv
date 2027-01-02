@@ -1,0 +1,27 @@
+Summary,Description,Type,Priority,Sprint,Subsystem,Estimation
+"Repozitorij, .gitignore, README i Maven projekat","Napraviti GitHub repo, grane main/develop, pom.xml, prazan JavaFX prozor koji se pokreće.",Task,Major,Sprint 0,Infra,2
+GitHub Actions CI (build + JUnit),Workflow ci.yml: build i testovi na svaki push i pull request.,Task,Major,Sprint 0,Infra,2
+ER dijagram i shema baze (schema.sql),"Tabele: users, cities, clients, products, promotions, promotion_promoters, sales, equipment, reports...",Task,Critical,Sprint 0,Baza,3
+Povezivanje s MySQL i inicijalizacija baze,"Database klasa, db.properties, automatsko kreiranje tabela i demo podataka.",Task,Critical,Sprint 1,Baza,3
+"DAO sloj: korisnici, gradovi, klijenti",Jdbc helper i prvi DAO-i uz integracijske testove.,Task,Major,Sprint 1,Baza,5
+Prijava korisnika i PBKDF2 hash lozinki,"Login ekran, PasswordHasher, Session, unit testovi.",User Story,Critical,Sprint 1,Auth,5
+"Uloge: menadžer vidi sve gradove, koordinator samo svoj","Session.cityScope(), provjera prava u DAO i kontrolerima. Dva menadžera u sistemu.",User Story,Critical,Sprint 1,Auth,3
+"Glavni prozor, navigacija i tema (Evento ljubičasta)","Sidebar, Navigator, CSS tema, tamni/svijetli prikaz.",Task,Major,Sprint 1,UI,5
+Upravljanje korisnicima (menadžer),"Dodavanje/uređivanje korisnika, uloga, grada, aktivacija.",User Story,Major,Sprint 1,Auth,3
+Lista promocija sa svim gradovima i filterima,"Menadžer vidi sve gradove, pretraga, filter po gradu, statusu i datumu.",User Story,Critical,Sprint 2,Promocije,5
+Kreiranje promocije i dodjela koordinatoru grada,"Forma: klijent, grad, datum, koordinator, broj promotera, dnevnica, opis/uniforma.",User Story,Critical,Sprint 2,Promocije,8
+Obavijest koordinatoru o dodijeljenoj promociji,NotificationService: zvonce s obavijestima po ulozi.,User Story,Major,Sprint 2,Promocije,3
+Koordinator dodjeljuje promotere (do zadatog broja),"Dnevnica dolazi od menadžera, brojač x od y, promoteri iz grada prvi.",User Story,Critical,Sprint 3,Promoteri,5
+"Statusi promocije: planirana, u toku, otkazana","PromotionStatus.allowedNext(Role), potvrde i unit testovi.",User Story,Major,Sprint 3,Promocije,3
+Prodaja i gratisi po proizvodu,"Kartica Prodaja, validacija količina.",User Story,Major,Sprint 3,Teren,5
+"Oprema: slanje i vraćanje, stanje zaliha","Oprema, centralne zalihe, pokreti zaliha.",User Story,Major,Sprint 3,Teren,8
+Fotografije s promocije,"Dodavanje, pregled i brisanje fotografija.",User Story,Minor,Sprint 3,Teren,3
+Završni izvještaj: koordinator piše i predaje,"Nacrt → predan, dostupno kad je promocija u toku.",User Story,Critical,Sprint 4,Izvještaj,5
+Menadžer odobrava ili vraća izvještaj; odobrenje završava promociju,"ReportDao.review u transakciji, status ZAVRSENA, komentar pri vraćanju.",User Story,Critical,Sprint 4,Izvještaj,5
+PDF izvoz izvještaja,"PdfExporter (PDFBox), fontovi s č ć đ š ž.",User Story,Major,Sprint 4,Izvještaji,5
+Excel izvoz izvještaja,ExcelExporter (Apache POI).,User Story,Major,Sprint 4,Izvještaji,3
+Mjesečni obračun dnevnica po gradu,AllowanceCalculator i izvještaj dnevnica.,User Story,Major,Sprint 4,Izvještaji,3
+Početna stranica sa statistikom i grafikonom,Dashboard kartice i grafikon prodaje.,User Story,Minor,Sprint 5,UI,3
+Backup baze,Izvoz u SQL skriptu iz Postavki.,User Story,Minor,Sprint 5,Infra,2
+"UML dijagram klasa, use case, YouTrack export",Dokumentacija za predaju.,Task,Major,Sprint 5,Dokumentacija,3
+Release v1.0.0 (GitHub Actions),release.yml gradi pakete za Windows/Linux/macOS na tag.,Task,Major,Sprint 5,Infra,2

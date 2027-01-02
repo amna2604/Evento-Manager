@@ -56,7 +56,7 @@ class PdfExporterTest {
 
     @Test
     void cellsAreFormattedForReading() {
-        assertEquals("05.12.2026.", TabularReport.text(LocalDate.of(2026, 12, 5)));
+        assertEquals("05/12/2026", TabularReport.text(LocalDate.of(2026, 12, 5)));
         assertEquals("1.250,50", TabularReport.text(new BigDecimal("1250.5")));
         assertEquals("", TabularReport.text(null));
         assertEquals("Decembar 2026", TabularReport.month(YearMonth.of(2026, 12)));

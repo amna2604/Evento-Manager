@@ -19,13 +19,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-/**
- * Backup baze u obliku SQL skripte s INSERT naredbama. Radi bez mysqldump alata,
- * pa funkcionise na svakom racunaru na kojem radi i aplikacija.
- */
 public class BackupService {
 
-    /** Redoslijed je bitan zbog stranih kljuceva. */
     private static final List<String> TABLES = List.of(
             "cities", "users", "clients", "promoters", "products", "stock_changes", "equipment",
             "promotions", "promotion_products", "promotion_promoters", "equipment_movements",

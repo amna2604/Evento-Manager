@@ -30,6 +30,17 @@ public class PromotionDetailController {
     @FXML
     private Button editButton;
 
+    @FXML
+    private SalesTabController salesController;
+    @FXML
+    private PromotersTabController promotersController;
+    @FXML
+    private EquipmentTabController equipmentController;
+    @FXML
+    private PhotosTabController photosController;
+    @FXML
+    private ReportTabController reportController;
+
     private final PromotionDao promotionDao = new PromotionDao();
     private Promotion promotion;
     private Stage stage;
@@ -46,6 +57,8 @@ public class PromotionDetailController {
         stage.setMinWidth(900);
         stage.setMinHeight(620);
         controller.stage = stage;
+        controller.reportController.setOnChanged(controller::reload);
+        controller.promotersController.setOnChanged(controller::reload);
         controller.reload(promotionId);
         stage.showAndWait();
     }
@@ -72,9 +85,54 @@ public class PromotionDetailController {
         notesLabel.setVisible(hasNotes);
         notesLabel.setManaged(hasNotes);
 
+        statusBox.getChildren().setAll(Chips.status(promotion.status()));
+        buildActions();
         editButton.setVisible(Session.isManager());
         editButton.setManaged(Session.isManager());
 
+        salesController.show(promotion, editable);
+        promotersController.show(promotion, editable);
+        equipmentController.show(promotion, editable);
+        photosController.show(promotion, editable);
+        reportController.show(promotion, editable);
+    }
+
+    private void buildActions() {
+        actionsBox.getChildren().clear();
+        boolean allowed = Session.isManager() || Session.canEdit(promotion);
+        if (!allowed) {
+            return;
+        }
+        for (PromotionStatus next : promotion.status().allowedNext(Session.user().role())) {
+            Button button = new Button(next.actionLabel());
+            button.getStyleClass().add(next == PromotionStatus.OTKAZANA ? "danger" : "secondary");
+            button.setOnAction(e -> changeStatus(next));
+            actionsBox.getChildren().add(button);
+        }
+    }
+
+    private void changeStatus(PromotionStatus next) {
+        if (next == PromotionStatus.OTKAZANA || next == PromotionStatus.ZAVRSENA) {
+            String question = next == PromotionStatus.ZAVRSENA
+                    ? "Označiti promociju kao završenu? Nakon toga se može predati završni izvještaj."
+                    : "Otkazati promociju? Otkazane promocije se ne računaju u izvještaje.";
+            if (!Dialogs.confirm(stage, next.actionLabel(), question)) {
+                return;
+            }
+        }
+        Dialogs.run(stage, () -> {
+            promotionDao.updateStatus(promotion.id(), next);
+            reload();
+        });
+    }
+
+    @FXML
+    private void onEdit() {
+        PromotionForm.show(stage, promotion).ifPresent(updated ->
+                Dialogs.run(stage, () -> {
+                    promotionDao.update(updated);
+                    reload();
+                }));
     }
 
     @FXML

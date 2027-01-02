@@ -13,8 +13,8 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
 
-
 public class LoginController {
+
     @FXML
     private StackPane logoBox;
     @FXML
@@ -30,11 +30,8 @@ public class LoginController {
 
     @FXML
     private void initialize() {
-        var logo = ba.evento.manager.util.Branding.logo(130);
+        var logo = ba.evento.manager.util.Branding.logo(280);
         if (logo != null) {
-            logoBox.setPrefSize(170, 170);
-            logoBox.setMinSize(170, 170);
-            logoBox.setMaxSize(170, 170);
             logoBox.getChildren().add(logo);
         } else {
             logoBox.getChildren().add(Icons.of("star", 36));
@@ -70,5 +67,3 @@ public class LoginController {
         errorLabel.setManaged(false);
     }
 }
-
-

@@ -2,7 +2,7 @@ package ba.evento.manager.model;
 
 public enum SalesGrouping {
     PRODUCT("Proizvod", "Proizvod", "p.name"),
-    PROMOTION("Promocija", "Promocija", "CONCAT(pr.title, ' (', DATE_FORMAT(pr.promo_date, '%d.%m.%Y.'), ')')"),
+    PROMOTION("Promocija", "Promocija", "CONCAT(pr.title, ' (', DATE_FORMAT(pr.promo_date, '%d/%m/%Y'), ')')"),
     CITY("Grad", "Grad", "ci.name"),
     CLIENT("Klijent", "Klijent", "cl.name");
 
